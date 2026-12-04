@@ -96,10 +96,6 @@ $hl_maps = 'https://www.google.com/maps/search/?api=1&query=525+Winzeler+Dr+Suit
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><a href="/accessibility/">Accessibility</a></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
 <p>© 2026 HydraLuxe Wellness</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
