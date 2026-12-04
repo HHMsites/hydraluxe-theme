@@ -248,3 +248,62 @@ a { text-underline-offset: 5px; }
 	.wp-element-button:hover { transform: none; }
 	.hl-js-fade .hl-fade-item { opacity: 1; transform: none; transition: none; }
 }
+
+/* 0.3.3: Yolanda's coming-soon revisions, December 4, 2026. */
+/* The source portrait has a thin black edge. Crop it without editing the photo file. */
+.is-style-card-melissa .hl-card-portrait .wp-block-image {
+	overflow: hidden;
+	border-radius: 14px;
+}
+.is-style-card-melissa .hl-card-portrait .wp-block-image img {
+	display: block;
+	transform: scale(1.025);
+}
+
+/* Desktop: retain the source grain instead of enlarging it to cover the full section.
+ * The overlay darkens only the backdrop, never the portraits or text. */
+@media (min-width: 901px) {
+	.hl-providers {
+		position: relative;
+		isolation: isolate;
+		background-size: 100% auto !important;
+		background-repeat: repeat-y !important;
+	}
+	.hl-providers::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: rgb(0 0 0 / 12%);
+		pointer-events: none;
+	}
+}
+
+/* Phone: use the profile cards' 12/16px heading rhythm.
+ * Flex gap replaces the accumulated block margins. Tablet/desktop are unchanged. */
+@media (max-width: 600px) {
+	.hl-hero-cols { gap: 16px !important; }
+	.hl-hero-copy > .hl-hero-h1,
+	.hl-hero-copy > .hl-hero-display,
+	.hl-hero-copy > .hl-hero-sub,
+	.hl-hero-copy > .hl-hero-lead,
+	.hl-hero-copy > .hl-hero-ctas,
+	.hl-hero-copy > .hl-hero-note { margin-block: 0 !important; }
+	.hl-hero-copy > .hl-hero-display { margin-top: -4px !important; }
+	.hl-hero-photo.wp-block-image {
+		margin-top: 0 !important;
+		margin-bottom: 0 !important;
+	}
+}
+
+/* Fast text-only entrance: no wait for JS, images, or a scroll observer.
+ * Start mostly visible, reserve all layout space, and never animate the hero photo. */
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+	body:not(.wp-admin) .hl-hero-copy > :not(.hl-hero-photo) {
+		animation: hl-hero-quick-fade 200ms ease-out;
+	}
+}
+@keyframes hl-hero-quick-fade {
+	from { opacity: .65; }
+	to { opacity: 1; }
+}
