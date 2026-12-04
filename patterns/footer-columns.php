@@ -37,7 +37,7 @@ $hl_maps = 'https://www.google.com/maps/search/?api=1&query=525+Winzeler+Dr+Suit
 
 <!-- wp:column {"width":"320px","className":"hl-footer-brand"} -->
 <div class="wp-block-column hl-footer-brand" style="flex-basis:320px"><!-- wp:image {"width":"215px","align":"center","className":"hl-footer-logo"} -->
-<figure class="wp-block-image aligncenter is-resized hl-footer-logo"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo-white.png' ) ); ?>" alt="HydraLuxe Wellness" style="width:215px"/></figure>
+<figure class="wp-block-image aligncenter is-resized hl-footer-logo"><img src="<?php echo esc_url( content_url( '/uploads/2026/11/hydraluxe-wellness-logo-metallic.png' ) ); ?>" alt="HydraLuxe Wellness" style="width:215px"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:paragraph {"align":"center","className":"is-style-text-eyebrow"} -->
