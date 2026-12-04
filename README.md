@@ -1,9 +1,20 @@
-# HydraLuxe theme — Git Updater setup
+# HydraLuxe theme
 
-Baseline version: 0.1.3, matching the confirmed installed homepage. Includes approved stacked cards with full-width details, boxed steps, matching filled CTAs and portrait heights, corrected section widths and WordPress Media portrait URLs. Header now includes the supplied metallic WordPress Media logo.
+Block theme for hydraluxe-wellness.com (HydraLuxe Wellness, Bryan, Ohio), built with WordPress blocks and Create Block Theme. Restarted Dec 4, 2026 (Step 6A) for the Option C design; the old navy landing theme (0.1.x) is in this repo's history only.
 
-Theme files are at repository root, including style.css. Git Updater headers point to HHMsites/hydraluxe-theme and Primary Branch: main. No Release Asset header is enabled. Keep the installed theme directory hydraluxe-theme.
+## What's where
 
-License/token are configured directly in WordPress, never stored in this repository. After merge, back up the site before the last manual setup upload and first updater test. The setup stays at 0.1.3; a later test bumps the version above the installed number and is installed through Dashboard > Updates after Refresh Cache.
+- theme.json: every design token from 03-build/build-spec.md (colors, fonts, fluid type sizes, spacing, widths, shadows, button and link styles).
+- styles/: block style variations (Section: Panel, Section: Charcoal, Card: Stephanie, Card: Melissa, Step box, Eyebrow, Oval, Portrait, Ghost).
+- templates/: front-page, page-home (same layout, for previewing the draft Home page), page, page-legal (760px reading column), index, 404.
+- parts/: header and footer.
+- assets/fonts/: Cormorant Garamond (upright and italic) and DM Sans, subset to Latin with accents and trimmed to the weights used (Cormorant 400-500, DM Sans 400-600).
+- assets/css/theme.css: approved custom items only (build-spec.md section 9). functions.php: setup, pattern category, stylesheet, font preload (C8).
 
-Static checks only: JSON/block structure and JavaScript syntax. WordPress/PHP execution, actual media responses, rendering and update installation are not verified. No automatic updates, deployment or DNS change configured. Content remains in theme templates; migration to a normal Home page is separate pending work.
+Homepage content lives in a normal WordPress page built from the theme's patterns, not in the template, so it stays editable and theme updates never overwrite it.
+
+## Deploy
+
+Git Updater (premium) pulls main into wp-content/themes/hydraluxe-theme (Dashboard > Updates; run the update check by hand if it's slow). Fallback: upload a zip of main. Every merge must bump Version in style.css. Before each merge, save any Site Editor changes with Create Block Theme ("Save changes to theme") and commit them in a pull request, or they're lost. One pull request at a time.
+
+Never put passwords, tokens or keys in this repo. .htaccess blocks web access to the .md files.

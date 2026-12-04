@@ -1,0 +1,27 @@
+/*
+ * HydraLuxe: approved custom items only (build-spec.md section 9). Everything else is theme.json.
+ * 0.2.0 (Step 6A): card accent colors and C5 italic heading accents.
+ */
+
+/* Accent per area. Light sections use Logo Blue; provider cards use their own accent on charcoal. */
+:root { --hl-accent: var(--wp--preset--color--logo-blue); }
+.is-style-section-charcoal { --hl-accent: var(--wp--preset--color--on-dark-body); }
+.is-style-card-stephanie { --hl-accent: var(--wp--preset--color--brass-light); }
+.is-style-card-melissa { --hl-accent: var(--wp--preset--color--logo-blue-light); }
+
+/* Eyebrows: Logo Blue on light, the card's accent inside cards, On-dark muted in charcoal sections. */
+.is-style-section-charcoal .is-style-text-eyebrow { color: var(--wp--preset--color--on-dark-muted); }
+.is-style-card-stephanie .is-style-text-eyebrow,
+.is-style-card-melissa .is-style-text-eyebrow { color: var(--hl-accent); }
+
+/* Step boxes: 2px top border in the area's accent. */
+.is-style-step-box { border-top: 2px solid var(--hl-accent); }
+
+/* C5: italic words in headings (and the display line) take the accent automatically. */
+:where(h1, h2, h3, h4, h5, h6, .has-display-font-size) em { color: var(--hl-accent); }
+
+/* Text links: underline offset from the build spec; on charcoal the underline is Basalt. */
+a { text-underline-offset: 5px; }
+.is-style-section-charcoal a:where(:not(.wp-element-button)),
+.is-style-card-stephanie a:where(:not(.wp-element-button)),
+.is-style-card-melissa a:where(:not(.wp-element-button)) { text-decoration-color: var(--wp--preset--color--basalt); }

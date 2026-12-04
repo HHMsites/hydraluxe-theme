@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.9/theme.json",
+	"version": 3,
+	"title": "Section: Charcoal",
+	"slug": "section-charcoal",
+	"blockTypes": [
+		"core/group",
+		"core/template-part"
+	],
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--charcoal)",
+			"text": "var(--wp--preset--color--on-dark-body)"
+		},
+		"elements": {
+			"heading": {
+				"color": {
+					"text": "var(--wp--preset--color--limestone)"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var(--wp--preset--color--limestone)"
+				},
+				":hover": {
+					"color": {
+						"text": "var(--wp--preset--color--limestone)"
+					}
+				},
+				":focus-visible": {
+					"outline": {
+						"color": "var(--wp--preset--color--limestone)",
+						"style": "solid",
+						"width": "2px",
+						"offset": "3px"
+					}
+				}
+			}
+		}
+	}
+}

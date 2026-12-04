@@ -4,14 +4,14 @@ Theme URI: https://hydraluxe-wellness.com
 GitHub Theme URI: https://github.com/HHMsites/hydraluxe-theme
 Primary Branch: main
 Author: Holy Hill Media
-Description: Block theme for HydraLuxe Wellness, Bryan, Ohio. Night navy and aqua, Cormorant Garamond with DM Sans. All design tokens live in theme.json.
+Description: Block theme for HydraLuxe Wellness, Bryan, Ohio. Option C: Limestone, Plaster, Charcoal and Logo Blue, with Cormorant Garamond and DM Sans hosted in the theme. Design tokens live in theme.json; the few approved custom touches live in assets/css/theme.css.
 Requires at least: 6.6
-Tested up to: 6.9
+Tested up to: 7.1
 Requires PHP: 7.4
-Version: 0.1.6
+Version: 0.2.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Text Domain: hydraluxe
+Text Domain: hydraluxe-theme
 */
 
-/* Intentionally empty. Styles come from theme.json and the files in /styles. */
+/* Intentionally empty. Tokens come from theme.json and styles/; approved custom CSS is in assets/css/theme.css. */

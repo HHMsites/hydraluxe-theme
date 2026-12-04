@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.9/theme.json",
+	"version": 3,
+	"title": "Ghost",
+	"slug": "button-ghost",
+	"blockTypes": [
+		"core/button"
+	],
+	"styles": {
+		"color": {
+			"background": "transparent",
+			"text": "var(--wp--preset--color--limestone)"
+		},
+		"border": {
+			"color": "var(--wp--custom--ghost-border)",
+			"style": "solid",
+			"width": "1px"
+		},
+		"spacing": {
+			"padding": {
+				"top": "11px",
+				"bottom": "11px",
+				"left": "20px",
+				"right": "20px"
+			}
+		}
+	}
+}
