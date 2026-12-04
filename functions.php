@@ -36,6 +36,18 @@ add_action( 'init', 'hydraluxe_register_pattern_category' );
 function hydraluxe_enqueue_assets() {
 	$version = wp_get_theme()->get( 'Version' );
 	wp_enqueue_style( 'hydraluxe-theme', get_theme_file_uri( 'assets/css/theme.css' ), array(), $version );
+
+	// C4 (E2) calm fade-in: one small deferred script, no jQuery.
+	wp_enqueue_script(
+		'hydraluxe-fade-in',
+		get_theme_file_uri( 'assets/js/fade-in.js' ),
+		array(),
+		$version,
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
 }
 add_action( 'wp_enqueue_scripts', 'hydraluxe_enqueue_assets' );
 
@@ -52,3 +64,32 @@ function hydraluxe_preload_fonts() {
 	}
 }
 add_action( 'wp_head', 'hydraluxe_preload_fonts', 1 );
+
+/**
+ * Speed habits for images placed from the theme's patterns:
+ * the hero photo loads first (high priority, never lazy); every other image lazy-loads.
+ *
+ * @param string $block_content Rendered block.
+ * @param array  $block         Block data.
+ * @return string
+ */
+function hydraluxe_image_loading( $block_content, $block ) {
+	if ( false === strpos( $block_content, '<img' ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+		return $block_content;
+	}
+	$class_name = isset( $block['attrs']['className'] ) ? $block['attrs']['className'] : '';
+	$is_hero    = false !== strpos( $class_name, 'hl-hero-photo' );
+	$tags       = new WP_HTML_Tag_Processor( $block_content );
+	if ( $tags->next_tag( 'img' ) ) {
+		if ( $is_hero ) {
+			$tags->set_attribute( 'fetchpriority', 'high' );
+			$tags->set_attribute( 'loading', 'eager' );
+			$tags->set_attribute( 'decoding', 'async' );
+		} elseif ( null === $tags->get_attribute( 'loading' ) ) {
+			$tags->set_attribute( 'loading', 'lazy' );
+			$tags->set_attribute( 'decoding', 'async' );
+		}
+	}
+	return $tags->get_updated_html();
+}
+add_filter( 'render_block_core/image', 'hydraluxe_image_loading', 10, 2 );
