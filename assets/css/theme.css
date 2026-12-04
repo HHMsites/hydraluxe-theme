@@ -36,7 +36,7 @@ a { text-underline-offset: 5px; }
 /* Hero */
 .hl-hero { overflow: hidden; }
 .hl-hero-h1 { margin: 0; }
-.hl-hero-display { margin-top: 22px; text-wrap: balance; }
+.hl-hero-display { margin-top: 32px; text-wrap: balance; }
 .hl-hero-sub { margin-top: 0; }
 .hl-hero-lead { max-width: 600px; }
 
@@ -119,22 +119,25 @@ a { text-underline-offset: 5px; }
 .hl-footer-legal p { margin: 0; white-space: nowrap; }
 .hl-footer-legal a { color: var(--wp--preset--color--on-dark-body); text-underline-offset: 4px; }
 
-/* C9: footer social icons as 42px outline circles. */
-.hl-social-circles .wp-social-link {
+/* C9: footer social icons as 42px outline circles. The link is the circle, so the icon always sits centered inside it. */
+.hl-social-circles { gap: 12px !important; }
+.hl-social-circles .wp-social-link { padding: 0; border: 0; background: none; width: auto; height: auto; }
+.hl-social-circles .wp-social-link a {
 	width: 42px;
 	height: 42px;
-	border-radius: 50%;
+	box-sizing: border-box;
+	padding: 0 !important;
 	border: 1px solid #F2F1EE33;
-	display: flex;
+	border-radius: 50%;
+	display: flex !important;
 	align-items: center;
 	justify-content: center;
 }
-.hl-social-circles .wp-social-link a { padding: 0; }
 .hl-social-circles .wp-social-link svg { width: 17px; height: 17px; }
 
 /* C3 (E1): subtle hover. Buttons lift 1px with a soft shadow; card buttons keep their color and don't move. */
 .wp-element-button,
-.hl-social-circles .wp-social-link {
+.hl-social-circles .wp-social-link a {
 	transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .25s ease, box-shadow .25s ease;
 }
 .wp-element-button:hover { transform: translateY(-1px); box-shadow: var(--wp--preset--shadow--lift); }
@@ -144,13 +147,17 @@ a { text-underline-offset: 5px; }
 }
 .is-style-button-ghost .wp-element-button:hover { border-color: #F2F1EE99; background: transparent; }
 .hl-card .wp-element-button:hover { transform: none; box-shadow: none; }
-.hl-social-circles .wp-social-link:hover { background: var(--wp--preset--color--limestone); }
-.hl-social-circles .wp-social-link:hover svg { fill: var(--wp--preset--color--charcoal); }
+.hl-social-circles .wp-social-link a:hover { background: var(--wp--preset--color--limestone); }
+.hl-social-circles .wp-social-link a:hover svg { fill: var(--wp--preset--color--charcoal); }
 .hl-social-circles .wp-social-link a:focus-visible { outline: 2px solid var(--wp--preset--color--limestone); outline-offset: 3px; border-radius: 50%; }
 
 /* C4 (E2): calm fade-in. Content is only hidden once the script has added .hl-js-fade to <html>. */
 .hl-js-fade .hl-fade-item { opacity: 0; transform: translateY(18px); transition: opacity 1s ease, transform 1s cubic-bezier(.2, .7, .2, 1); }
 .hl-js-fade .hl-fade-item.is-in { opacity: 1; transform: none; }
+
+/* No gap between the last section and the footer (the root block gap was adding space above the footer). */
+.wp-site-blocks > footer, .wp-site-blocks > .wp-block-template-part:last-child { margin-block-start: 0; }
+.wp-site-blocks > main + footer { margin-top: 0; }
 
 /* Tablet (≤ 900px) */
 @media (max-width: 900px) {
@@ -223,6 +230,9 @@ a { text-underline-offset: 5px; }
 	.hl-card .wp-element-button { white-space: normal; text-align: center; }
 	.hl-card .hl-rule { margin: 32px 0 26px; }
 	.hl-iv > p { padding: 0 8px 20px 0; }
+
+	/* How it works: each step on its own row. */
+	.hl-steps3 { grid-template-columns: 1fr !important; gap: 32px !important; }
 
 	.hl-footer-cols > .wp-block-column { flex-basis: 100% !important; }
 	.hl-footer, .hl-footer .has-text-align-right { text-align: center; }
