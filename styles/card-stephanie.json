@@ -1,0 +1,78 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.9/theme.json",
+	"version": 3,
+	"title": "Card: Stephanie",
+	"slug": "card-stephanie",
+	"blockTypes": [
+		"core/group"
+	],
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--charcoal)",
+			"text": "var(--wp--preset--color--on-dark-body)"
+		},
+		"elements": {
+			"heading": {
+				"color": {
+					"text": "var(--wp--preset--color--limestone)"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var(--wp--preset--color--limestone)"
+				},
+				":hover": {
+					"color": {
+						"text": "var(--wp--preset--color--limestone)"
+					}
+				},
+				":focus-visible": {
+					"outline": {
+						"color": "var(--wp--preset--color--limestone)",
+						"style": "solid",
+						"width": "2px",
+						"offset": "3px"
+					}
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--brass-light)",
+					"text": "var(--wp--preset--color--charcoal)"
+				},
+				"border": {
+					"color": "var(--wp--preset--color--brass-light)"
+				},
+				":hover": {
+					"color": {
+						"background": "var(--wp--preset--color--brass-light)",
+						"text": "var(--wp--preset--color--charcoal)"
+					},
+					"border": {
+						"color": "var(--wp--preset--color--brass-light)"
+					}
+				},
+				":focus-visible": {
+					"outline": {
+						"color": "var(--wp--preset--color--brass-light)",
+						"style": "solid",
+						"width": "2px",
+						"offset": "3px"
+					}
+				}
+			}
+		},
+		"border": {
+			"radius": "20px"
+		},
+		"shadow": "var(--wp--preset--shadow--card)",
+		"spacing": {
+			"padding": {
+				"top": "var(--wp--preset--spacing--60)",
+				"right": "var(--wp--preset--spacing--60)",
+				"bottom": "var(--wp--preset--spacing--60)",
+				"left": "var(--wp--preset--spacing--60)"
+			}
+		}
+	}
+}

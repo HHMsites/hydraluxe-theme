@@ -1,11 +1,26 @@
 {
-	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"$schema": "https://schemas.wp.org/wp/6.9/theme.json",
 	"version": 3,
-	"title": "Panel band",
+	"title": "Section: Panel",
 	"slug": "section-panel",
-	"blockTypes": [ "core/group" ],
+	"blockTypes": [
+		"core/group"
+	],
 	"styles": {
-		"color": { "background": "var:preset|color|surface", "text": "var:preset|color|body" },
-		"border": { "top": { "color": "var:preset|color|border", "width": "1px", "style": "solid" }, "bottom": { "color": "var:preset|color|border", "width": "1px", "style": "solid" } }
+		"color": {
+			"background": "var(--wp--preset--color--plaster)"
+		},
+		"border": {
+			"top": {
+				"color": "var(--wp--custom--line)",
+				"style": "solid",
+				"width": "1px"
+			},
+			"bottom": {
+				"color": "var(--wp--custom--line)",
+				"style": "solid",
+				"width": "1px"
+			}
+		}
 	}
 }
