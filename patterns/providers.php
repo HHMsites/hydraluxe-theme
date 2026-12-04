@@ -163,10 +163,8 @@ $hl_iv_booking = 'https://booking.hydreight.com/widget-business/bd38d';
 <!-- /wp:heading -->
 
 <!-- wp:columns {"className":"hl-iv-menu","style":{"spacing":{"blockGap":{"top":"0","left":"56px"}}}} -->
-<div class="wp-block-columns hl-iv-menu">
-<!-- wp:column {"className":"hl-iv-col"} -->
-<div class="wp-block-column hl-iv-col">
-<!-- wp:details {"name":"iv-menu","anchor":"active-recovery-performance","className":"hl-iv"} -->
+<div class="wp-block-columns hl-iv-menu"><!-- wp:column {"className":"hl-iv-col"} -->
+<div class="wp-block-column hl-iv-col"><!-- wp:details {"name":"iv-menu","anchor":"active-recovery-performance","className":"hl-iv"} -->
 <details class="wp-block-details hl-iv" id="active-recovery-performance" name="iv-menu"><summary>Active Recovery &amp; Performance</summary><!-- wp:paragraph {"fontSize":"small"} -->
 <p class="has-small-font-size">Designed for athletes and fitness enthusiasts, this IV combines hydration and essential nutrients to support muscle function, energy metabolism, and post-workout recovery. Whether you’re preparing for your next challenge or recovering from a tough workout, stay hydrated and ready for what’s next!</p>
 <!-- /wp:paragraph --></details>
@@ -195,11 +193,7 @@ $hl_iv_booking = 'https://booking.hydreight.com/widget-business/bd38d';
 <p class="has-small-font-size">Provides essential nutrients, antioxidants and vitamins that support our hormone pathways, reduce oxidative stress, and nourish the body to produce fatty acids preventing premature and visible skin aging.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
-</div>
-<!-- /wp:column -->
 
-<!-- wp:column {"className":"hl-iv-col"} -->
-<div class="wp-block-column hl-iv-col">
 <!-- wp:details {"name":"iv-menu","anchor":"migraine-resolve","className":"hl-iv"} -->
 <details class="wp-block-details hl-iv" id="migraine-resolve" name="iv-menu"><summary>Migraine Resolve</summary><!-- wp:paragraph {"fontSize":"small"} -->
 <p class="has-small-font-size">This multifaceted HydraLuxe infusion will improve vascular function linked to migraine attacks and reduces nausea.</p>
@@ -210,9 +204,11 @@ $hl_iv_booking = 'https://booking.hydreight.com/widget-business/bd38d';
 <details class="wp-block-details hl-iv" id="mental-clarity" name="iv-menu"><summary>Mental Clarity</summary><!-- wp:paragraph {"fontSize":"small"} -->
 <p class="has-small-font-size">Too many tabs open? Close the laptop and take a hydration break. This HydraLuxe option pairs IV hydration with glutathione and a B-complex blend, plus a separate vitamin B1 &amp; B6 shot.</p>
 <!-- /wp:paragraph --></details>
-<!-- /wp:details -->
+<!-- /wp:details --></div>
+<!-- /wp:column -->
 
-<!-- wp:details {"name":"iv-menu","anchor":"rehydration-hero","className":"hl-iv"} -->
+<!-- wp:column {"className":"hl-iv-col"} -->
+<div class="wp-block-column hl-iv-col"><!-- wp:details {"name":"iv-menu","anchor":"rehydration-hero","className":"hl-iv"} -->
 <details class="wp-block-details hl-iv" id="rehydration-hero" name="iv-menu"><summary>Rehydration Hero</summary><!-- wp:paragraph {"fontSize":"small"} -->
 <p class="has-small-font-size">Rehydrate and rejuvenate with our Hydration Hero service, a powerful IV infusion packed with essential fluids and nutrients to revitalize your body.</p>
 <!-- /wp:paragraph --></details>
@@ -223,20 +219,7 @@ $hl_iv_booking = 'https://booking.hydreight.com/widget-business/bd38d';
 <p class="has-small-font-size">Baby on the way? Make a little time for you. This HydraLuxe option pairs IV fluids with Vitamin C, Vitamin B12, and a B-complex blend. Ask your prenatal care team if IV Hydration is right for your before booking.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
-</div>
-<!-- /wp:column -->
 
-</div>
-<!-- /wp:columns -->
-
-<!-- wp:paragraph {"className":"is-style-text-eyebrow hl-iv-label"} -->
-<p class="is-style-text-eyebrow hl-iv-label">Injectables</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:columns {"className":"hl-iv-menu","style":{"spacing":{"blockGap":{"top":"0","left":"56px"}}}} -->
-<div class="wp-block-columns hl-iv-menu">
-<!-- wp:column {"className":"hl-iv-col"} -->
-<div class="wp-block-column hl-iv-col">
 <!-- wp:details {"name":"iv-menu","anchor":"glutathione","className":"hl-iv"} -->
 <details class="wp-block-details hl-iv" id="glutathione" name="iv-menu"><summary>Glutathione</summary><!-- wp:paragraph {"fontSize":"small"} -->
 <p class="has-small-font-size">Nourish your body with high dose glutathione IV therapy, a potent antioxidant treatment that supports detoxification, boosts immune function, and promotes overall wellness!</p>
@@ -248,11 +231,7 @@ $hl_iv_booking = 'https://booking.hydreight.com/widget-business/bd38d';
 <p class="has-small-font-size">Revitalize your energy levels with our B-12 injections, specially formulated to enhance your well-being and metabolism for a healthier you.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
-</div>
-<!-- /wp:column -->
 
-<!-- wp:column {"className":"hl-iv-col"} -->
-<div class="wp-block-column hl-iv-col">
 <!-- wp:details {"name":"iv-menu","anchor":"b-complex","className":"hl-iv"} -->
 <details class="wp-block-details hl-iv" id="b-complex" name="iv-menu"><summary>B Complex</summary><!-- wp:paragraph {"fontSize":"small"} -->
 <p class="has-small-font-size">Boost your immune system, memory, mood and your heart health</p>
@@ -263,11 +242,8 @@ $hl_iv_booking = 'https://booking.hydreight.com/widget-business/bd38d';
 <details class="wp-block-details hl-iv" id="zofran" name="iv-menu"><summary>Zofran</summary><!-- wp:paragraph {"fontSize":"small"} -->
 <p class="has-small-font-size">Experience relief from nausea and vomiting with our Ondansetron (Zofran) IV solution, providing fast and effective symptom management.</p>
 <!-- /wp:paragraph --></details>
-<!-- /wp:details -->
-</div>
-<!-- /wp:column -->
-
-</div>
+<!-- /wp:details --></div>
+<!-- /wp:column --></div>
 <!-- /wp:columns -->
 </div>
 <!-- /wp:group -->
