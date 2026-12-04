@@ -147,8 +147,16 @@ a { text-underline-offset: 5px; }
 }
 .is-style-button-ghost .wp-element-button:hover { border-color: #F2F1EE99; background: transparent; }
 .hl-card .wp-element-button:hover { transform: none; box-shadow: none; }
-.hl-social-circles .wp-social-link a:hover { background: var(--wp--preset--color--limestone); }
-.hl-social-circles .wp-social-link a:hover svg { fill: var(--wp--preset--color--charcoal); }
+/* Core Social Icons uses a more specific currentColor rule. Override both
+ * anchor color and SVG fill for visible hover and keyboard-focus contrast. */
+.hl-footer .wp-block-social-links.hl-social-circles .wp-block-social-link.wp-social-link .wp-block-social-link-anchor:is(:hover, :focus-visible) {
+	background: var(--wp--preset--color--limestone);
+	color: var(--wp--preset--color--charcoal);
+}
+.hl-footer .wp-block-social-links.hl-social-circles .wp-block-social-link.wp-social-link .wp-block-social-link-anchor:is(:hover, :focus-visible) svg {
+	fill: currentColor;
+	color: inherit;
+}
 .hl-social-circles .wp-social-link a:focus-visible { outline: 2px solid var(--wp--preset--color--limestone); outline-offset: 3px; border-radius: 50%; }
 
 /* C4 (E2): calm fade-in. Content is only hidden once the script has added .hl-js-fade to <html>. */
