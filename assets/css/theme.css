@@ -36,8 +36,8 @@ a { text-underline-offset: 5px; }
 /* Hero */
 .hl-hero { overflow: hidden; }
 .hl-hero-h1 { margin: 0; }
-.hl-hero-display { margin-top: 32px; text-wrap: balance; }
-.hl-hero-sub { margin-top: 0; }
+.hl-hero-display { margin-top: 22px; text-wrap: balance; }
+.hl-hero-sub { margin-top: 12px; }
 .hl-hero-lead { max-width: 600px; }
 
 /* C1: one thin Logo Blue outline around the oval photo (desktop only, decorative). */
