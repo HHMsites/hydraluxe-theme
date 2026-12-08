@@ -78,7 +78,7 @@ function hydraluxe_image_loading( $block_content, $block ) {
 		return $block_content;
 	}
 	$class_name = isset( $block['attrs']['className'] ) ? $block['attrs']['className'] : '';
-	$is_hero    = false !== strpos( $class_name, 'hl-hero-photo' );
+	$is_hero    = false !== strpos( $class_name, 'hl-hero-photo' ) || false !== strpos( $class_name, 'hl-priority' );
 	$tags       = new WP_HTML_Tag_Processor( $block_content );
 	if ( $tags->next_tag( 'img' ) ) {
 		if ( $is_hero ) {

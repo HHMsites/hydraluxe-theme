@@ -315,3 +315,144 @@ a { text-underline-offset: 5px; }
 	from { opacity: .65; }
 	to { opacity: 1; }
 }
+
+/* ===== 0.4.0 (Step 6C): Functional Medicine page, approved items F1 to F6 (r2 README, Dec 8, 2026) =====
+ * All decorative. Text, photos, buttons and FAQ rows stay normal blocks, edited as usual. */
+
+/* Provider section on charcoal: Stephanie's accent is Brass Light (italic heading words pick it up through C5). */
+.hl-fm-provider { --hl-accent: var(--wp--preset--color--brass-light); }
+.hl-fm-provider .is-style-outline .wp-element-button:hover {
+	background: var(--wp--preset--color--brass-light);
+	border-color: var(--wp--preset--color--brass-light);
+	color: var(--wp--preset--color--charcoal);
+	box-shadow: none;
+}
+
+/* F1: arch portrait frame. Tall arch crop with a thin offset Logo Blue outline behind the photo.
+ * Swap the photo as usual; the shape stays. On screens where the columns stack, the arch sits above the text. */
+.hl-fm-arch.wp-block-image { position: relative; isolation: isolate; width: min(calc(100% - 14px), 440px); margin: 14px 0 0 auto; }
+.hl-fm-arch img {
+	display: block;
+	width: 100% !important;
+	height: auto;
+	aspect-ratio: 440 / 560 !important;
+	object-fit: cover;
+	object-position: 51% 20%;
+	border-radius: 50% 50% 10px 10px / 39.3% 39.3% 10px 10px;
+	box-shadow: var(--wp--preset--shadow--oval);
+}
+.hl-fm-arch::before {
+	content: "";
+	position: absolute;
+	inset: -14px 14px 14px -14px;
+	z-index: -1;
+	border: 1.5px solid var(--wp--preset--color--logo-blue);
+	border-radius: 50% 50% 10px 10px / 39.3% 39.3% 10px 10px;
+	opacity: .85;
+	pointer-events: none;
+}
+@media (max-width: 781px) {
+	.hl-fm-hero-cols { flex-direction: column-reverse; }
+	.hl-fm-arch.wp-block-image { width: min(calc(100% - 28px), 380px); margin: 14px auto 0; }
+}
+@media (max-width: 600px) {
+	.hl-fm-arch.wp-block-image { width: calc(100% - 28px); margin: 14px 0 0 14px; }
+}
+
+/* F2: light FAQ accordion (light version of C6). Grey lines, Logo Blue plus/minus circles.
+ * Only one row opens at a time through the shared name="fm-faq" (native, no script). */
+.hl-fm-faq { border-top: 1px solid #23242733; margin: 0 !important; }
+.hl-fm-faq-col > .hl-fm-faq:last-child { border-bottom: 1px solid #23242733; }
+.hl-fm-faq summary {
+	list-style: none;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+	padding: 20px 4px 20px 0;
+	cursor: pointer;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--large);
+	line-height: 1.25;
+	color: var(--wp--preset--color--charcoal);
+}
+.hl-fm-faq summary::-webkit-details-marker { display: none; }
+.hl-fm-faq summary::after {
+	content: "+";
+	flex: none;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	border: 1px solid #23242733;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-family: var(--wp--preset--font-family--body);
+	font-size: 18px;
+	line-height: 1;
+	color: var(--wp--preset--color--logo-blue);
+}
+.hl-fm-faq[open] summary::after {
+	content: "–";
+	background: var(--wp--preset--color--logo-blue);
+	border-color: var(--wp--preset--color--logo-blue);
+	color: var(--wp--preset--color--limestone);
+}
+.hl-fm-faq summary:focus-visible { outline: 2px solid var(--wp--preset--color--logo-blue); outline-offset: 3px; }
+.hl-fm-faq > :not(summary) { margin: 0 0 10px; padding-right: 48px; font-size: 15px; line-height: 1.65; color: var(--wp--preset--color--body); }
+.hl-fm-faq > :last-child { padding-bottom: 22px; margin-bottom: 0; }
+.hl-fm-faq ul { padding-left: 18px; }
+@media (max-width: 781px) {
+	.hl-fm-faq-cols { gap: 0 !important; }
+	.hl-fm-faq-cols > .hl-fm-faq-col:first-child > .hl-fm-faq:last-child { border-bottom: 0; }
+}
+@media (max-width: 600px) {
+	.hl-fm-faq > :not(summary) { padding-right: 8px; }
+}
+
+/* F3: closing step path. A thin vertical line with filled Logo Blue dots beside steps 1 to 3. Edit step text as usual. */
+.hl-fm-path { position: relative; padding-left: 56px; }
+.hl-fm-path::before {
+	content: "";
+	position: absolute;
+	left: 15px;
+	top: 14px;
+	bottom: 60px;
+	width: 1px;
+	background: var(--wp--preset--color--basalt);
+}
+.hl-fm-path > * { position: relative; margin: 0 !important; padding-bottom: 46px; }
+.hl-fm-path > *::before {
+	content: "";
+	position: absolute;
+	left: -49px;
+	top: 12px;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: var(--wp--preset--color--logo-blue);
+}
+.hl-fm-path h3 { margin: 6px 0 8px; }
+.hl-fm-path p { margin: 0; }
+@media (max-width: 600px) {
+	.hl-fm-path { padding-left: 44px; }
+	.hl-fm-path > *::before { left: -37px; }
+}
+
+/* F4: staggered fade uses the existing C4 script: rows inside an .hl-stagger group come in 120ms apart. No new script. */
+
+/* F5: phones only, the How it starts intro is centered (blocks can't set alignment per screen size). Steps stay left. */
+@media (max-width: 600px) {
+	.hl-fm-start { text-align: center; }
+	.hl-fm-start > * { margin-left: auto !important; margin-right: auto !important; }
+	.hl-fm-start .wp-block-buttons { justify-content: center; }
+}
+
+/* F6: Focus areas photo column stays in view while the rows scroll (desktop only).
+ * When the columns stack, the photo turns 3:2 so it doesn't fill the screen. */
+@media (min-width: 782px) {
+	.hl-fm-sticky { position: sticky; top: 40px; align-self: flex-start; }
+}
+@media (max-width: 781px) {
+	.hl-fm-sticky .wp-block-image img { aspect-ratio: 3 / 2 !important; }
+}
