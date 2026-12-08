@@ -296,6 +296,15 @@
 					}
 				},
 				{
+					"slug": "section-title",
+					"name": "Section title (large)",
+					"size": "4.25rem",
+					"fluid": {
+						"min": "2.625rem",
+						"max": "4.25rem"
+					}
+				},
+				{
 					"slug": "display",
 					"name": "Display",
 					"size": "6rem",
