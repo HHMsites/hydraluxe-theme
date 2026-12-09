@@ -164,6 +164,14 @@ function hydraluxe_no_lone_last_word( $block_content, $block = array() ) {
 	if ( '' === trim( $block_content ) ) {
 		return $block_content;
 	}
+	// Headings of three words or fewer are left alone: text-wrap: balance already keeps them even, and gluing
+	// two long words together made a phone split "answered." in the middle of the word (0.6.3).
+	if ( isset( $block['blockName'] ) && 'core/heading' === $block['blockName'] ) {
+		$words = preg_split( '/[\s\x{00A0}]+/u', trim( html_entity_decode( wp_strip_all_tags( $block_content ), ENT_QUOTES, 'UTF-8' ) ), -1, PREG_SPLIT_NO_EMPTY );
+		if ( count( $words ) <= 3 ) {
+			return $block_content;
+		}
+	}
 	// Details blocks already contain their own (processed) paragraphs, so only their summary is handled here.
 	$closing = ( isset( $block['blockName'] ) && 'core/details' === $block['blockName'] ) ? 'summary' : '(?:p|h[1-6]|li)';
 	$inline  = '(?:a|em|strong|span|b|i|mark|code)';
