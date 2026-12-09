@@ -48,8 +48,36 @@ function hydraluxe_enqueue_assets() {
 			'strategy'  => 'defer',
 		)
 	);
+
+	// M1 responsive IV menu: registered here, loaded only on pages that have an hl-ivc Details block.
+	wp_register_script(
+		'hydraluxe-iv-menu',
+		get_theme_file_uri( 'assets/js/iv-menu.js' ),
+		array(),
+		$version,
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
 }
 add_action( 'wp_enqueue_scripts', 'hydraluxe_enqueue_assets' );
+
+/**
+ * Load the IV menu script only where the menu is (Details blocks with the hl-ivc class).
+ *
+ * @param string $block_content Rendered block.
+ * @param array  $block         Block data.
+ * @return string
+ */
+function hydraluxe_iv_menu_script( $block_content, $block ) {
+	$class_name = isset( $block['attrs']['className'] ) ? $block['attrs']['className'] : '';
+	if ( preg_match( '/(^|\s)hl-ivc(\s|$)/', $class_name ) ) {
+		wp_enqueue_script( 'hydraluxe-iv-menu' );
+	}
+	return $block_content;
+}
+add_filter( 'render_block_core/details', 'hydraluxe_iv_menu_script', 10, 2 );
 
 /**
  * C8: preload the two upright brand fonts so text shows in the brand fonts right away.

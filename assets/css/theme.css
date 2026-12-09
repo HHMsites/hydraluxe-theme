@@ -467,3 +467,180 @@ a { text-underline-offset: 5px; }
 @media (max-width: 781px) {
 	.hl-footer-brand .is-style-text-eyebrow { font-size: 11px; }
 }
+
+/* ===== 0.5.0 (Step 6C): About, Contact and the responsive IV menu (r5 handoff, Dec 8, 2026) =====
+ * Decorative and layout touches only. Every heading, paragraph, photo, button, link and price stays a normal block. */
+
+/* Provider accents on charcoal: add hl-accent-brass (Stephanie) or hl-accent-blue (Melissa) to a group or column.
+ * Italic heading words pick the accent up through C5; outline buttons fill with it on hover. */
+.hl-accent-brass { --hl-accent: var(--wp--preset--color--brass-light); }
+.hl-accent-blue { --hl-accent: var(--wp--preset--color--logo-blue-light); }
+:is(.hl-accent-brass, .hl-accent-blue) .is-style-outline .wp-element-button:hover {
+	background: var(--hl-accent);
+	border-color: var(--hl-accent);
+	color: var(--wp--preset--color--charcoal);
+	box-shadow: none;
+}
+
+/* About A1: profile photo stays at the top of its column and in view while the biography scrolls (desktop and tablet).
+ * Where the columns stack (phones), it sits above the text in normal flow. */
+.hl-about-photo img { object-position: 50% 25%; }
+@media (min-width: 782px) {
+	.hl-about-photo { position: sticky; top: 32px; align-self: flex-start; }
+}
+@media (max-width: 781px) {
+	.hl-about-photo { max-width: 430px; }
+}
+
+/* About A2: Read more / Read less. A normal Details block: the first paragraph stays outside it, the rest goes inside.
+ * The control always sits under the visible text, above the buttons. The open-state label is the only text set here. */
+.hl-bio-more { position: relative; padding-bottom: 66px; margin-top: 20px; font-size: inherit; }
+.hl-bio-more > summary {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	list-style: none;
+	cursor: pointer;
+	padding: 10px 22px;
+	border: 1px solid var(--wp--preset--color--limestone);
+	border-radius: 999px;
+	background: #FFFFFF12;
+	font-family: var(--wp--preset--font-family--body);
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.5;
+	color: var(--wp--preset--color--limestone);
+}
+.hl-bio-more > summary::-webkit-details-marker { display: none; }
+.hl-bio-more > summary:hover { background: #FFFFFF24; }
+.hl-bio-more > summary:focus-visible { outline: 2px solid var(--wp--preset--color--limestone); outline-offset: 3px; }
+.hl-bio-more[open] > summary { font-size: 0; }
+.hl-bio-more[open] > summary::before { content: "Read less" / ""; font-size: 15px; }
+.hl-bio-more > :not(summary) { margin-top: 0; }
+.hl-bio-more > p + p { margin-top: 1.1em; }
+
+/* About A3: Our Space photo is taller on desktop (580px) and tablet (510px); phones keep 320px. */
+.hl-about-space img { width: 100%; height: 580px !important; object-fit: cover; }
+@media (max-width: 1024px) { .hl-about-space img { height: 510px !important; } }
+@media (max-width: 700px) { .hl-about-space img { height: 320px !important; } }
+
+/* Contact C1: the two provider cards share one height. */
+.hl-contact-cards > .wp-block-column { display: flex; flex-direction: column; }
+.hl-contact-cards > .wp-block-column > .hl-contact-card { flex: 1; }
+
+/* Contact C2: social icons with their names, 44px tall tap targets. */
+.hl-social-labeled .wp-social-link a { min-height: 44px; gap: 10px; font-weight: 600; }
+.hl-social-labeled .wp-social-link svg { width: 25px; height: 25px; }
+.hl-social-labeled .wp-block-social-link-label { font-family: var(--wp--preset--font-family--body); font-size: 15px; }
+.hl-social-labeled .wp-social-link a:focus-visible { outline: 2px solid var(--wp--preset--color--logo-blue); outline-offset: 3px; }
+
+/* IV menu M1: one set of Details blocks (class hl-ivc) inside a Grid group (hl-ivc-grid), all inside hl-ivc-menu.
+ * Desktop (1025px+): open cards with a decorative blue cover. Tablet (701-1024px): two columns of closed rows.
+ * Phone (700px and below): one column. iv-menu.js keeps every card open on desktop and only one open below it.
+ * The summary holds the name, then a line break and the starting price in italics. */
+.hl-ivc-menu { counter-reset: hl-ivc; }
+.hl-ivc-grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 26px !important; }
+.hl-ivc {
+	counter-increment: hl-ivc;
+	margin: 0 !important;
+	background: var(--wp--preset--color--limestone);
+	border: 1px solid #25598038;
+	border-radius: 16px;
+	overflow: hidden;
+	color: var(--wp--preset--color--charcoal);
+	font-size: inherit;
+}
+.hl-ivc:hover { border-color: var(--wp--preset--color--logo-blue); }
+.hl-ivc > summary {
+	position: relative;
+	display: block;
+	list-style: none;
+	padding: 0 26px 20px;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: 34px;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+	color: var(--wp--preset--color--charcoal);
+}
+.hl-ivc > summary::-webkit-details-marker { display: none; }
+.hl-ivc > summary br { display: none; }
+.hl-ivc > summary em {
+	display: block;
+	margin-top: 18px;
+	font-family: var(--wp--preset--font-family--body);
+	font-size: 14px;
+	font-style: normal;
+	font-weight: 500;
+	line-height: 1.5;
+	letter-spacing: 0;
+	color: var(--wp--preset--color--logo-blue);
+}
+.hl-ivc > summary:focus-visible { outline: 2px solid var(--wp--preset--color--logo-blue); outline-offset: -2px; border-radius: 16px; }
+.hl-ivc > :not(summary) { margin: 0; padding: 0 26px; font-size: 16px; line-height: 1.75; color: var(--wp--preset--color--body); }
+.hl-ivc > :last-child { padding-bottom: 28px; }
+
+/* Decorative cover: a wave and circle line drawing with the card number. Not a medical symbol or ingredient. */
+.hl-ivc > summary::before {
+	content: counter(hl-ivc, decimal-leading-zero);
+	display: block;
+	height: 116px;
+	box-sizing: border-box;
+	margin: 0 -26px 24px;
+	padding: 22px 25px;
+	font-family: var(--wp--preset--font-family--body);
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1;
+	letter-spacing: 0.12em;
+	color: var(--wp--preset--color--logo-blue);
+	background: #DCE6ED url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120' fill='none' stroke='%23255980' stroke-opacity='.6'%3E%3Cpath d='M-20 94C35 20 88 145 152 61S225 20 240 10M-20 110C35 36 88 161 152 77S225 36 240 26' stroke-width='1.3'/%3E%3Ccircle cx='145' cy='35' r='25'/%3E%3C/svg%3E") no-repeat right -15px bottom -18px / 225px 145px;
+}
+.hl-ivc:nth-child(3n+2) > summary::before {
+	color: #DCE6ED;
+	background-color: var(--wp--preset--color--logo-blue);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120' fill='none' stroke='%23DCE6ED' stroke-opacity='.6'%3E%3Cpath d='M-20 94C35 20 88 145 152 61S225 20 240 10M-20 110C35 36 88 161 152 77S225 36 240 26' stroke-width='1.3'/%3E%3Ccircle cx='145' cy='35' r='25'/%3E%3C/svg%3E");
+}
+.hl-ivc:nth-child(3n) > summary::before { background-color: #B9CFDF; }
+
+/* Desktop: every description shows, the card isn't a control. Also covers a visitor without scripts. */
+@media (min-width: 1025px) {
+	.hl-ivc::details-content { content-visibility: visible; }
+	.hl-ivc:not([open]) > :not(summary) { display: block; }
+	.hl-ivc > summary { cursor: default; pointer-events: none; }
+}
+
+/* Tablet and phone: quiet rows with thin blue lines and a round arrow; the open row turns pale blue. */
+@media (max-width: 1024px) {
+	.hl-ivc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0 32px !important; }
+	.hl-ivc { border: 0; border-top: 1px solid #25598050; border-radius: 0; background: transparent; }
+	.hl-ivc:hover { border-top-color: var(--wp--preset--color--logo-blue); }
+	.hl-ivc > summary { cursor: pointer; padding: 25px 52px 25px 0; min-height: 112px; box-sizing: border-box; font-size: 30px; }
+	.hl-ivc > summary::before { display: none; }
+	.hl-ivc > summary em { margin-top: 12px; }
+	.hl-ivc > summary::after {
+		content: "";
+		position: absolute;
+		right: 0;
+		top: 30px;
+		width: 30px;
+		height: 30px;
+		box-sizing: border-box;
+		border: 1px solid #25598055;
+		border-radius: 50%;
+		background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23255980' stroke-width='1.8'/%3E%3C/svg%3E") center / 21px no-repeat;
+	}
+	.hl-ivc[open] { background: #E1EAF0; border-top-color: var(--wp--preset--color--logo-blue); }
+	.hl-ivc[open] > summary { padding-left: 18px; color: var(--wp--preset--color--logo-blue); }
+	.hl-ivc[open] > summary::after {
+		right: 12px;
+		border-color: var(--wp--preset--color--logo-blue);
+		transform: rotate(180deg);
+		background: var(--wp--preset--color--logo-blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23F2F1EE' stroke-width='1.8'/%3E%3C/svg%3E") center / 21px no-repeat;
+	}
+	.hl-ivc[open] > :not(summary) { padding: 0 18px; }
+	.hl-ivc[open] > :last-child { padding-bottom: 26px; }
+	.hl-ivc > summary:focus-visible { outline-offset: 2px; border-radius: 0; }
+}
+@media (max-width: 700px) {
+	.hl-ivc-grid { grid-template-columns: 1fr !important; }
+}

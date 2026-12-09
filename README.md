@@ -11,6 +11,7 @@ Block theme for hydraluxe-wellness.com (HydraLuxe Wellness, Bryan, Ohio), built 
 - patterns/: hydraluxe/homepage (the whole coming soon homepage for a page), hydraluxe/hero, hydraluxe/providers (both cards and the IV menu), hydraluxe/how-it-works, hydraluxe/footer-columns. All unsynced.
 - assets/images/: optimized starter images for the patterns (hero WebP 880 × 1140, portraits 800 × 800, charcoal texture 1920 wide, white footer logo). Each one is a normal Image block or background, so it can be replaced in the editor.
 - assets/js/fade-in.js: the E2 calm fade-in (C4).
+- assets/js/iv-menu.js: the responsive IV menu (M1). Loaded only on pages with an hl-ivc Details block; desktop cards open, tablet and phone rows one at a time.
 - assets/fonts/: Cormorant Garamond (upright and italic) and DM Sans, subset to Latin with accents and trimmed to the weights used (Cormorant 400-500, DM Sans 400-600).
 - assets/css/theme.css: approved custom items only (build-spec.md section 9). functions.php: setup, pattern category, stylesheet, font preload (C8).
 
