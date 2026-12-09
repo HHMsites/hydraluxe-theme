@@ -157,14 +157,17 @@ add_filter( 'render_block_core/group', 'hydraluxe_iv_slider_script', 10, 2 );
  * Stored content and the editor are unchanged. Only a space in the text is replaced, never one inside a tag.
  *
  * @param string $block_content Rendered block.
+ * @param array  $block         Block data.
  * @return string
  */
-function hydraluxe_no_lone_last_word( $block_content ) {
+function hydraluxe_no_lone_last_word( $block_content, $block = array() ) {
 	if ( '' === trim( $block_content ) ) {
 		return $block_content;
 	}
+	// Details blocks already contain their own (processed) paragraphs, so only their summary is handled here.
+	$closing = ( isset( $block['blockName'] ) && 'core/details' === $block['blockName'] ) ? 'summary' : '(?:p|h[1-6]|li)';
 	$inline  = '(?:a|em|strong|span|b|i|mark|code)';
-	$pattern = '#(?<=[^\s>]) ((?:<' . $inline . '\b[^>]*>)*)([^\s<>]{1,40})((?:</' . $inline . '>)*[^\s<>]{0,3}\s*</(?:p|h[1-6]|li|summary)>)#i';
+	$pattern = '#(?<=[^\s>]) ((?:<' . $inline . '\b[^>]*>)*)([^\s<>]{1,40})((?:</' . $inline . '>)*[^\s<>]{0,3}\s*</' . $closing . '>)#i';
 	$updated = preg_replace_callback(
 		$pattern,
 		static function ( $m ) {
@@ -174,7 +177,7 @@ function hydraluxe_no_lone_last_word( $block_content ) {
 	);
 	return is_string( $updated ) ? $updated : $block_content;
 }
-add_filter( 'render_block_core/paragraph', 'hydraluxe_no_lone_last_word', 20 );
-add_filter( 'render_block_core/heading', 'hydraluxe_no_lone_last_word', 20 );
-add_filter( 'render_block_core/list-item', 'hydraluxe_no_lone_last_word', 20 );
-add_filter( 'render_block_core/details', 'hydraluxe_no_lone_last_word', 20 );
+add_filter( 'render_block_core/paragraph', 'hydraluxe_no_lone_last_word', 20, 2 );
+add_filter( 'render_block_core/heading', 'hydraluxe_no_lone_last_word', 20, 2 );
+add_filter( 'render_block_core/list-item', 'hydraluxe_no_lone_last_word', 20, 2 );
+add_filter( 'render_block_core/details', 'hydraluxe_no_lone_last_word', 20, 2 );
