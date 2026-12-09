@@ -1066,3 +1066,8 @@ body, body .tribe-common, body .tribe-events {
 .tribe-events-single .tribe-events-c-subscribe-dropdown__container { margin-top: 32px; }
 .tribe-events-single .tribe-events-nav-pagination { margin-top: 32px; font-family: var(--wp--preset--font-family--body); }
 .tribe-events-single .tribe-events-nav-pagination a { color: var(--wp--preset--color--logo-blue); }
+
+/* Nested label + text columns (e.g. Functional Medicine "Not offered right now"): stack when the outer column is too narrow,
+ * instead of squeezing the text column to nothing (it was 0px wide between 782 and 900px). */
+.wp-block-column > .wp-block-columns:has(> .wp-block-column[style*="flex-basis"]):has(> .wp-block-column:not([style*="flex-basis"])) { flex-wrap: wrap !important; }
+.wp-block-column > .wp-block-columns:has(> .wp-block-column[style*="flex-basis"]) > .wp-block-column:not([style*="flex-basis"]) { flex: 1 1 240px !important; min-width: min(240px, 100%); }

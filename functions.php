@@ -149,3 +149,32 @@ function hydraluxe_iv_slider_script( $block_content, $block ) {
 	return $block_content;
 }
 add_filter( 'render_block_core/group', 'hydraluxe_iv_slider_script', 10, 2 );
+
+/**
+ * No single word alone on the last line (0.6.1): joins the last two words of paragraphs, headings,
+ * list items and Details summaries with a non-breaking space when the page is shown.
+ * A slash in the last word (for example "PANS/PANDAS") gets a word joiner so the word can't split there either.
+ * Stored content and the editor are unchanged. Only a space in the text is replaced, never one inside a tag.
+ *
+ * @param string $block_content Rendered block.
+ * @return string
+ */
+function hydraluxe_no_lone_last_word( $block_content ) {
+	if ( '' === trim( $block_content ) ) {
+		return $block_content;
+	}
+	$inline  = '(?:a|em|strong|span|b|i|mark|code)';
+	$pattern = '#(?<=[^\s>]) ((?:<' . $inline . '\b[^>]*>)*)([^\s<>]{1,40})((?:</' . $inline . '>)*[^\s<>]{0,3}\s*</(?:p|h[1-6]|li|summary)>)#i';
+	$updated = preg_replace_callback(
+		$pattern,
+		static function ( $m ) {
+			return '&nbsp;' . $m[1] . str_replace( '/', '/&#8288;', $m[2] ) . $m[3];
+		},
+		$block_content
+	);
+	return is_string( $updated ) ? $updated : $block_content;
+}
+add_filter( 'render_block_core/paragraph', 'hydraluxe_no_lone_last_word', 20 );
+add_filter( 'render_block_core/heading', 'hydraluxe_no_lone_last_word', 20 );
+add_filter( 'render_block_core/list-item', 'hydraluxe_no_lone_last_word', 20 );
+add_filter( 'render_block_core/details', 'hydraluxe_no_lone_last_word', 20 );
