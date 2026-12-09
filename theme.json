@@ -86,7 +86,8 @@
 			"line": "#2324271A",
 			"line-dark": "#F2F1EE1F",
 			"ghost-border": "#F2F1EE40",
-			"button-hover": "#3A3C41"
+			"button-hover": "#3A3C41",
+			"accent-line": "1.5px"
 		},
 		"layout": {
 			"contentSize": "1180px",
@@ -229,8 +230,11 @@
 				{
 					"slug": "x-small",
 					"name": "Eyebrow",
-					"size": "0.75rem",
-					"fluid": false
+					"size": "0.9375rem",
+					"fluid": {
+						"min": "0.875rem",
+						"max": "0.9375rem"
+					}
 				},
 				{
 					"slug": "small",
