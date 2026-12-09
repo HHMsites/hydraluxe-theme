@@ -972,47 +972,47 @@ body, body .tribe-common, body .tribe-events {
 }
 
 /* Events list and month views. */
-.tribe-events .tribe-events-l-container { padding-top: var(--wp--preset--spacing--70); padding-bottom: var(--wp--preset--spacing--80); }
-.tribe-common .tribe-common-c-btn,
-.tribe-common a.tribe-common-c-btn,
-.tribe-common .tribe-common-c-btn-border,
-.tribe-common .tribe-common-c-btn-border-small { border-radius: 999px; font-family: var(--wp--preset--font-family--body); font-weight: 600; }
-.tribe-common .tribe-common-c-btn-border,
-.tribe-common .tribe-common-c-btn-border-small { border-color: var(--wp--preset--color--charcoal); color: var(--wp--preset--color--charcoal); }
-.tribe-events .tribe-events-c-events-bar__search-button,
-.tribe-events .tribe-events-c-search__button { padding-left: 24px; padding-right: 24px; }
-.tribe-events .tribe-events-c-top-bar__datepicker-button,
-.tribe-events .tribe-events-calendar-list__month-separator-text,
-.tribe-events .tribe-events-calendar-month__header-column-title { font-family: var(--wp--preset--font-family--body); }
-.tribe-events .tribe-events-c-top-bar__datepicker-time { font-family: var(--wp--preset--font-family--display); font-size: 30px; font-weight: 400; }
-.tribe-events .tribe-events-calendar-list__month-separator-text {
+body .tribe-common.tribe-events .tribe-events-l-container { padding-top: var(--wp--preset--spacing--70); padding-bottom: var(--wp--preset--spacing--80); }
+body .tribe-common .tribe-common-c-btn,
+body .tribe-common a.tribe-common-c-btn,
+body .tribe-common .tribe-common-c-btn-border,
+body .tribe-common .tribe-common-c-btn-border-small { border-radius: 999px; font-family: var(--wp--preset--font-family--body); font-weight: 600; }
+body .tribe-common .tribe-common-c-btn-border,
+body .tribe-common .tribe-common-c-btn-border-small { border-color: var(--wp--preset--color--charcoal); color: var(--wp--preset--color--charcoal); }
+body .tribe-common.tribe-events .tribe-events-c-events-bar__search-button,
+body .tribe-common.tribe-events .tribe-events-c-search__button { padding-left: 24px; padding-right: 24px; }
+body .tribe-common.tribe-events .tribe-events-c-top-bar__datepicker-button,
+body .tribe-common.tribe-events .tribe-events-calendar-list__month-separator-text,
+body .tribe-common.tribe-events .tribe-events-calendar-month__header-column-title { font-family: var(--wp--preset--font-family--body); }
+body .tribe-common.tribe-events .tribe-events-c-top-bar__datepicker-time { font-family: var(--wp--preset--font-family--display); font-size: 30px; font-weight: 400; }
+body .tribe-common.tribe-events .tribe-events-calendar-list__month-separator-text {
 	font-size: var(--wp--preset--font-size--x-small);
 	font-weight: 600;
 	letter-spacing: .22em;
 	text-transform: uppercase;
 	color: var(--wp--preset--color--logo-blue);
 }
-.tribe-events .tribe-events-calendar-list__month-separator::after { background-color: var(--wp--custom--line); }
-.tribe-events .tribe-events-calendar-list__event-row { padding-top: 10px; }
-.tribe-events .tribe-events-calendar-list__event-title,
-.tribe-events .tribe-events-calendar-list__event-title-link,
-.tribe-events .tribe-events-calendar-month__calendar-event-title,
-.tribe-events .tribe-events-calendar-month-mobile-events__mobile-event-title {
+body .tribe-common.tribe-events .tribe-events-calendar-list__month-separator::after { background-color: var(--wp--custom--line); }
+body .tribe-common.tribe-events .tribe-events-calendar-list__event-row { padding-top: 10px; }
+body .tribe-common.tribe-events .tribe-events-calendar-list__event-title,
+body .tribe-common.tribe-events .tribe-events-calendar-list__event-title-link,
+body .tribe-common.tribe-events .tribe-events-calendar-month__calendar-event-title,
+body .tribe-common.tribe-events .tribe-events-calendar-month-mobile-events__mobile-event-title {
 	font-family: var(--wp--preset--font-family--display);
 	font-weight: 400;
 }
-.tribe-events .tribe-events-calendar-list__event-title { font-size: 30px; line-height: 1.15; }
-.tribe-events .tribe-events-calendar-list__event-title-link { border-bottom: 0; }
-.tribe-events .tribe-events-calendar-list__event-title-link:is(:hover, :focus-visible) { color: var(--wp--preset--color--logo-blue); border-bottom: 0; }
-.tribe-events .tribe-events-calendar-list__event-datetime { color: var(--wp--preset--color--muted); }
+body .tribe-common.tribe-events .tribe-events-calendar-list__event-title { font-size: 30px; line-height: 1.15; }
+body .tribe-common.tribe-events .tribe-events-calendar-list__event-title-link { border-bottom: 0; }
+body .tribe-common.tribe-events .tribe-events-calendar-list__event-title-link:is(:hover, :focus-visible) { color: var(--wp--preset--color--logo-blue); border-bottom: 0; }
+body .tribe-common.tribe-events .tribe-events-calendar-list__event-datetime { color: var(--wp--preset--color--muted); }
 /* Date box: solid Logo Blue with light text, as on the homepage. */
-.tribe-events .tribe-events-calendar-list__event-date-tag-datetime {
+body .tribe-common.tribe-events .tribe-events-calendar-list__event-date-tag-datetime {
 	padding: 12px 0;
 	border-radius: 12px;
 	background: var(--wp--preset--color--logo-blue);
 	text-align: center;
 }
-.tribe-events .tribe-events-calendar-list__event-date-tag-weekday {
+body .tribe-common.tribe-events .tribe-events-calendar-list__event-date-tag-weekday {
 	color: #DCE6ED;
 	font-family: var(--wp--preset--font-family--body);
 	font-size: 12px;
@@ -1020,19 +1020,19 @@ body, body .tribe-common, body .tribe-events {
 	letter-spacing: .14em;
 	text-transform: uppercase;
 }
-.tribe-events .tribe-events-calendar-list__event-date-tag-daynum {
+body .tribe-common.tribe-events .tribe-events-calendar-list__event-date-tag-daynum {
 	color: var(--wp--preset--color--limestone);
 	font-family: var(--wp--preset--font-family--display);
 	font-size: 38px;
 	font-weight: 400;
 	line-height: 1;
 }
-.tribe-events .tribe-events-c-messages__message { border-radius: 12px; }
+body .tribe-common.tribe-events .tribe-events-c-messages__message { border-radius: 12px; }
 
 /* Single event. */
-.tribe-events-single { max-width: 820px; margin: 0 auto; padding: var(--wp--preset--spacing--70) var(--wp--style--root--padding-right, 24px) var(--wp--preset--spacing--80); }
-.tribe-events-single .tribe-events-back { margin: 0 0 22px; }
-.tribe-events-single .tribe-events-back a {
+body .tribe-events-single { max-width: 820px; margin: 0 auto; padding: var(--wp--preset--spacing--70) var(--wp--style--root--padding-right, 24px) var(--wp--preset--spacing--80); }
+body .tribe-events-single .tribe-events-back { margin: 0 0 22px; }
+body .tribe-events-single .tribe-events-back a {
 	color: var(--wp--preset--color--logo-blue);
 	font-size: var(--wp--preset--font-size--x-small);
 	font-weight: 600;
@@ -1040,8 +1040,8 @@ body, body .tribe-common, body .tribe-events {
 	text-transform: uppercase;
 	text-decoration: none;
 }
-.tribe-events-single .tribe-events-back a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
-.tribe-events-single .tribe-events-single-event-title {
+body .tribe-events-single .tribe-events-back a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
+body .tribe-events-single .tribe-events-single-event-title {
 	margin: 0 0 16px;
 	font-family: var(--wp--preset--font-family--display);
 	font-size: var(--wp--preset--font-size--section-title);
@@ -1049,13 +1049,13 @@ body, body .tribe-common, body .tribe-events {
 	line-height: 1.05;
 	color: var(--wp--preset--color--charcoal);
 }
-.tribe-events-single .tribe-events-schedule { margin: 0 0 32px; padding-bottom: 28px; border-bottom: 1px solid var(--wp--custom--line); }
-.tribe-events-single .tribe-events-schedule h2,
-.tribe-events-single .tribe-events-schedule span { font-family: var(--wp--preset--font-family--body); font-size: var(--wp--preset--font-size--medium); font-weight: 500; color: var(--wp--preset--color--logo-blue); }
-.tribe-events-single .tribe-events-content,
-.tribe-events-single .tribe-events-content p { font-family: var(--wp--preset--font-family--body); font-size: var(--wp--preset--font-size--base); line-height: 1.7; color: var(--wp--preset--color--body); }
-.tribe-events-single .tribe-events-event-meta { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--wp--custom--line); background: transparent; font-family: var(--wp--preset--font-family--body); }
-.tribe-events-single .tribe-events-single-section-title {
+body .tribe-events-single .tribe-events-schedule { margin: 0 0 32px; padding-bottom: 28px; border-bottom: 1px solid var(--wp--custom--line); }
+body .tribe-events-single .tribe-events-schedule h2,
+body .tribe-events-single .tribe-events-schedule span { font-family: var(--wp--preset--font-family--body); font-size: var(--wp--preset--font-size--medium); font-weight: 500; color: var(--wp--preset--color--logo-blue); }
+body .tribe-events-single .tribe-events-content,
+body .tribe-events-single .tribe-events-content p { font-family: var(--wp--preset--font-family--body); font-size: var(--wp--preset--font-size--base); line-height: 1.7; color: var(--wp--preset--color--body); }
+body .tribe-events-single .tribe-events-event-meta { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--wp--custom--line); background: transparent; font-family: var(--wp--preset--font-family--body); }
+body .tribe-events-single .tribe-events-single-section-title {
 	margin: 0 0 14px;
 	color: var(--wp--preset--color--logo-blue);
 	font-family: var(--wp--preset--font-family--body);
@@ -1064,12 +1064,12 @@ body, body .tribe-common, body .tribe-events {
 	letter-spacing: .22em;
 	text-transform: uppercase;
 }
-.tribe-events-single .tribe-events-meta-list { margin: 0; padding: 0; list-style: none; }
-.tribe-events-single .tribe-events-meta-item { margin: 0 0 8px; color: var(--wp--preset--color--body); }
-.tribe-events-single .tribe-events-meta-label { font-weight: 600; color: var(--wp--preset--color--charcoal); margin-right: 6px; }
-.tribe-events-single .tribe-events-c-subscribe-dropdown__container { margin-top: 32px; }
-.tribe-events-single .tribe-events-nav-pagination { margin-top: 32px; font-family: var(--wp--preset--font-family--body); }
-.tribe-events-single .tribe-events-nav-pagination a { color: var(--wp--preset--color--logo-blue); }
+body .tribe-events-single .tribe-events-meta-list { margin: 0; padding: 0; list-style: none; }
+body .tribe-events-single .tribe-events-meta-item { margin: 0 0 8px; color: var(--wp--preset--color--body); }
+body .tribe-events-single .tribe-events-meta-label { font-weight: 600; color: var(--wp--preset--color--charcoal); margin-right: 6px; }
+body .tribe-events-single .tribe-events-c-subscribe-dropdown__container { margin-top: 32px; }
+body .tribe-events-single .tribe-events-nav-pagination { margin-top: 32px; font-family: var(--wp--preset--font-family--body); }
+body .tribe-events-single .tribe-events-nav-pagination a { color: var(--wp--preset--color--logo-blue); }
 
 /* Nested label + text columns (e.g. Functional Medicine "Not offered right now"): stack when the outer column is too narrow,
  * instead of squeezing the text column to nothing (it was 0px wide between 782 and 900px). */
