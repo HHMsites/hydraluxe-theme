@@ -1086,3 +1086,5 @@ body .tribe-common.tribe-events .tribe-events-c-view-selector__list-item-link:is
 body .tribe-common.tribe-events .tribe-events-c-view-selector__list-item-link:focus-visible { outline: 2px solid var(--wp--preset--color--logo-blue); outline-offset: 2px; }
 body .tribe-common.tribe-events .tribe-events-c-view-selector__button:focus-visible { outline: 2px solid var(--wp--preset--color--logo-blue); outline-offset: 2px; border-radius: 999px; }
 body .tribe-common.tribe-events .tribe-events-view-loader { background-color: #F2F1EE99; }
+/* Single event: remove the plugin's short decorative line under "Add to calendar" (the full-width line above Details stays). */
+body .tribe-events-single .tribe-events-event-meta::before { content: none; display: none; }
