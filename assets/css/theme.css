@@ -875,8 +875,12 @@ a { text-underline-offset: 5px; }
 .hl-useful-links a { color: var(--wp--preset--color--limestone); font-weight: 500; text-decoration: none; text-underline-offset: 4px; }
 .hl-useful-links a:is(:hover, :focus-visible) { text-decoration: underline; }
 
-@media (min-width: 782px) {
+@media (min-width: 1100px) {
 	.hl-faq-home-cols > .hl-faq-home-intro { flex: 0 0 560px !important; max-width: 560px; }
+}
+@media (max-width: 1099px) {
+	.hl-faq-home-cols { flex-wrap: wrap !important; gap: 28px !important; }
+	.hl-faq-home-cols > .wp-block-column { flex-basis: 100% !important; }
 }
 @media (max-width: 1024px) {
 	.hl-space-photo img { height: 540px !important; }
@@ -899,3 +903,173 @@ a { text-underline-offset: 5px; }
 @media (prefers-reduced-motion: reduce) {
 	.hl-iv-track { scroll-behavior: auto; }
 }
+
+/* ---------------------------------------------------------------------------
+ * 0.6.1 Revisions (Dec 9): no lone last words, Contact map height, Injectables line, events styling.
+ * ------------------------------------------------------------------------- */
+
+/* No single word left alone on the last line: paragraphs and list items rebalance their last lines,
+ * headings balance their line lengths. Browsers without support simply wrap as before. */
+:where(p, li, dd, figcaption, summary, blockquote) { text-wrap: pretty; }
+:where(h1, h2, h3, h4, h5, h6) { text-wrap: balance; }
+
+/* Contact, Find us: the map matches the height of the text column on desktop (top of "Find us" to the bottom of the button). */
+@media (min-width: 782px) {
+	.wp-block-columns:has(> .wp-block-column > iframe[src*="maps.google.com"]) { align-items: stretch !important; }
+	.wp-block-column:has(> iframe[src*="maps.google.com"]) { display: flex; align-self: stretch !important; }
+	.wp-block-column > iframe[src*="maps.google.com"] { height: auto !important; min-height: 320px; align-self: stretch; }
+}
+
+/* IV page: a thin line after the heading right before the injectables grid, same weight and color as the card borders. */
+:is(h2, h3).wp-block-heading:has(+ .hl-ivc-grid--4) { display: flex; align-items: center; gap: 28px; }
+:is(h2, h3).wp-block-heading:has(+ .hl-ivc-grid--4)::after { content: ""; flex: 1 1 auto; height: 1px; background: #25598038; }
+
+/* The Events Calendar: theme fonts, colors and buttons through the plugin's own variables. */
+body, body .tribe-common, body .tribe-events {
+	--tec-font-family-sans-serif: var(--wp--preset--font-family--body);
+	--tec-color-text-primary: var(--wp--preset--color--charcoal);
+	--tec-color-text-primary-light: #232427a0;
+	--tec-color-text-secondary: var(--wp--preset--color--muted);
+	--tec-color-text-events-title: var(--wp--preset--color--charcoal);
+	--tec-color-text-event-title: var(--wp--preset--color--charcoal);
+	--tec-color-text-event-title-list: var(--wp--preset--color--charcoal);
+	--tec-color-text-event-date: var(--wp--preset--color--logo-blue);
+	--tec-color-text-secondary-event-date: var(--wp--preset--color--muted);
+	--tec-color-link-primary: var(--wp--preset--color--charcoal);
+	--tec-color-link-accent: var(--wp--preset--color--logo-blue);
+	--tec-color-link-accent-hover: #255980cc;
+	--tec-color-accent-primary: var(--wp--preset--color--logo-blue);
+	--tec-color-accent-primary-hover: #255980cc;
+	--tec-color-accent-primary-active: #255980e6;
+	--tec-color-accent-primary-background: #2559801a;
+	--tec-color-accent-primary-background-datepicker: #2559801a;
+	--tec-color-accent-secondary: var(--wp--preset--color--charcoal);
+	--tec-color-button-primary: var(--wp--preset--color--charcoal);
+	--tec-color-button-primary-hover: var(--wp--custom--button-hover);
+	--tec-color-button-primary-active: var(--wp--custom--button-hover);
+	--tec-color-button-primary-background: #2324271a;
+	--tec-color-background: var(--wp--preset--color--limestone);
+	--tec-color-background-events-bar: var(--wp--preset--color--limestone);
+	--tec-color-background-search-container: var(--wp--preset--color--limestone);
+	--tec-color-background-view-selector: var(--wp--preset--color--limestone);
+	--tec-color-background-view-selector-tabs: var(--wp--preset--color--limestone);
+	--tec-color-background-secondary: var(--wp--preset--color--plaster);
+	--tec-color-background-secondary-hover: var(--wp--preset--color--plaster);
+	--tec-color-background-events-bar-submit-button: var(--wp--preset--color--charcoal);
+	--tec-color-background-events-bar-submit-button-hover: var(--wp--custom--button-hover);
+	--tec-color-background-events-bar-submit-button-active: var(--wp--custom--button-hover);
+	--tec-color-text-events-bar-submit-button: var(--wp--preset--color--limestone);
+	--tec-color-text-events-bar-submit-button-hover: var(--wp--preset--color--limestone);
+	--tec-color-border-default: #23242733;
+	--tec-color-border-secondary: var(--wp--custom--line);
+	--tec-color-border-events-bar: var(--wp--custom--line);
+	--tec-color-border-active: var(--wp--preset--color--charcoal);
+	--tec-color-icon-focus: var(--wp--preset--color--logo-blue);
+	--tec-color-event-icon-hover: var(--wp--preset--color--logo-blue);
+	--tec-color-day-marker-month: var(--wp--preset--color--charcoal);
+	--tec-color-day-marker-current-month: var(--wp--preset--color--charcoal);
+	--tec-border-radius-default: 12px;
+}
+
+/* Events list and month views. */
+body .tribe-common.tribe-events .tribe-events-l-container { padding-top: var(--wp--preset--spacing--70); padding-bottom: var(--wp--preset--spacing--80); }
+body .tribe-common .tribe-common-c-btn,
+body .tribe-common a.tribe-common-c-btn,
+body .tribe-common .tribe-common-c-btn-border,
+body .tribe-common .tribe-common-c-btn-border-small { border-radius: 999px; font-family: var(--wp--preset--font-family--body); font-weight: 600; }
+body .tribe-common .tribe-common-c-btn-border,
+body .tribe-common .tribe-common-c-btn-border-small { border-color: var(--wp--preset--color--charcoal); color: var(--wp--preset--color--charcoal); }
+body .tribe-common.tribe-events .tribe-events-c-events-bar__search-button,
+body .tribe-common.tribe-events .tribe-events-c-search__button { padding-left: 24px; padding-right: 24px; }
+body .tribe-common.tribe-events .tribe-events-c-top-bar__datepicker-button,
+body .tribe-common.tribe-events .tribe-events-calendar-list__month-separator-text,
+body .tribe-common.tribe-events .tribe-events-calendar-month__header-column-title { font-family: var(--wp--preset--font-family--body); }
+body .tribe-common.tribe-events .tribe-events-c-top-bar__datepicker-time { font-family: var(--wp--preset--font-family--display); font-size: 30px; font-weight: 400; }
+body .tribe-common.tribe-events .tribe-events-calendar-list__month-separator-text {
+	font-size: var(--wp--preset--font-size--x-small);
+	font-weight: 600;
+	letter-spacing: .22em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--logo-blue);
+}
+body .tribe-common.tribe-events .tribe-events-calendar-list__month-separator::after { background-color: var(--wp--custom--line); }
+body .tribe-common.tribe-events .tribe-events-calendar-list__event-row { padding-top: 10px; }
+body .tribe-common.tribe-events .tribe-events-calendar-list__event-title,
+body .tribe-common.tribe-events .tribe-events-calendar-list__event-title-link {
+	font-family: var(--wp--preset--font-family--display);
+	font-weight: 400;
+}
+body .tribe-common.tribe-events .tribe-events-calendar-list__event-title { font-size: 30px; line-height: 1.15; }
+body .tribe-common.tribe-events .tribe-events-calendar-list__event-title-link { border-bottom: 0; }
+body .tribe-common.tribe-events .tribe-events-calendar-list__event-title-link:is(:hover, :focus-visible) { color: var(--wp--preset--color--logo-blue); border-bottom: 0; }
+body .tribe-common.tribe-events .tribe-events-calendar-list__event-datetime { color: var(--wp--preset--color--muted); }
+/* Date box: solid Logo Blue with light text, as on the homepage. */
+body .tribe-common.tribe-events .tribe-events-calendar-list__event-date-tag-datetime {
+	padding: 12px 0;
+	border-radius: 12px;
+	background: var(--wp--preset--color--logo-blue);
+	text-align: center;
+}
+body .tribe-common.tribe-events .tribe-events-calendar-list__event-date-tag-weekday {
+	color: #DCE6ED;
+	font-family: var(--wp--preset--font-family--body);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+}
+body .tribe-common.tribe-events .tribe-events-calendar-list__event-date-tag-daynum {
+	color: var(--wp--preset--color--limestone);
+	font-family: var(--wp--preset--font-family--display);
+	font-size: 38px;
+	font-weight: 400;
+	line-height: 1;
+}
+body .tribe-common.tribe-events .tribe-events-c-messages__message { border-radius: 12px; }
+
+/* Single event. */
+body .tribe-events-single { max-width: 820px; margin: 0 auto; padding: var(--wp--preset--spacing--70) var(--wp--style--root--padding-right, 24px) var(--wp--preset--spacing--80); }
+body .tribe-events-single .tribe-events-back { margin: 0 0 22px; }
+body .tribe-events-single .tribe-events-back a {
+	color: var(--wp--preset--color--logo-blue);
+	font-size: var(--wp--preset--font-size--x-small);
+	font-weight: 600;
+	letter-spacing: .22em;
+	text-transform: uppercase;
+	text-decoration: none;
+}
+body .tribe-events-single .tribe-events-back a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
+body .tribe-events-single .tribe-events-single-event-title {
+	margin: 0 0 16px;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--section-title);
+	font-weight: 400;
+	line-height: 1.05;
+	color: var(--wp--preset--color--charcoal);
+}
+body .tribe-events-single .tribe-events-schedule { margin: 0 0 32px; padding-bottom: 28px; border-bottom: 1px solid var(--wp--custom--line); }
+body .tribe-events-single .tribe-events-schedule h2,
+body .tribe-events-single .tribe-events-schedule span { font-family: var(--wp--preset--font-family--body); font-size: var(--wp--preset--font-size--medium); font-weight: 500; color: var(--wp--preset--color--logo-blue); }
+body .tribe-events-single .tribe-events-content,
+body .tribe-events-single .tribe-events-content p { font-family: var(--wp--preset--font-family--body); font-size: var(--wp--preset--font-size--base); line-height: 1.7; color: var(--wp--preset--color--body); }
+body .tribe-events-single .tribe-events-event-meta { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--wp--custom--line); background: transparent; font-family: var(--wp--preset--font-family--body); }
+body .tribe-events-single .tribe-events-single-section-title {
+	margin: 0 0 14px;
+	color: var(--wp--preset--color--logo-blue);
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--x-small);
+	font-weight: 600;
+	letter-spacing: .22em;
+	text-transform: uppercase;
+}
+body .tribe-events-single .tribe-events-meta-list { margin: 0; padding: 0; list-style: none; }
+body .tribe-events-single .tribe-events-meta-item { margin: 0 0 8px; color: var(--wp--preset--color--body); }
+body .tribe-events-single .tribe-events-meta-label { font-weight: 600; color: var(--wp--preset--color--charcoal); margin-right: 6px; }
+body .tribe-events-single .tribe-events-c-subscribe-dropdown__container { margin-top: 32px; }
+body .tribe-events-single .tribe-events-nav-pagination { margin-top: 32px; font-family: var(--wp--preset--font-family--body); }
+body .tribe-events-single .tribe-events-nav-pagination a { color: var(--wp--preset--color--logo-blue); }
+
+/* Nested label + text columns (e.g. Functional Medicine "Not offered right now"): stack when the outer column is too narrow,
+ * instead of squeezing the text column to nothing (it was 0px wide between 782 and 900px). */
+.wp-block-column .wp-block-columns:has(> .wp-block-column[style*="flex-basis"]):has(> .wp-block-column:not([style*="flex-basis"])) { flex-wrap: wrap !important; }
+.wp-block-column .wp-block-columns:has(> .wp-block-column[style*="flex-basis"]) > .wp-block-column:not([style*="flex-basis"]) { flex: 1 1 240px !important; min-width: min(240px, 100%); }
