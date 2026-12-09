@@ -456,3 +456,8 @@ a { text-underline-offset: 5px; }
 @media (max-width: 781px) {
 	.hl-fm-sticky .wp-block-image img { aspect-ratio: 3 / 2 !important; }
 }
+
+/* 0.4.1 Functional Medicine: when the provider columns stack, the space under the quote matches the 34px above it (quote margin 30px + 4px). */
+@media (max-width: 781px) {
+	.hl-fm-provider .hl-fm-fullscript { margin-top: 4px !important; }
+}
