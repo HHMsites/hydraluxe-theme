@@ -691,3 +691,211 @@ a { text-underline-offset: 5px; }
 	border-color: var(--wp--custom--button-hover);
 	color: var(--hl-pair-accent, var(--wp--preset--color--limestone));
 }
+
+/* ---------------------------------------------------------------------------
+ * 0.6.0 Launch header, footer and homepage sections (approved mockup r2, Dec 9).
+ * Used by the page-launch template (header-launch, footer-launch parts) and the launch homepage draft.
+ * ------------------------------------------------------------------------- */
+
+/* Header: address in the top bar, logo + core Navigation block. The phone menu is the Navigation block's own overlay. */
+.hl-topbar-address a { color: inherit; text-decoration: none; }
+.hl-topbar-address a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 3px; }
+.hl-header-launch .hl-nav { font-size: 15px; font-weight: 500; }
+.hl-header-launch .hl-nav .wp-block-navigation-item__content {
+	padding: 10px 0;
+	border-bottom: 1.5px solid transparent;
+	color: var(--wp--preset--color--charcoal);
+	text-decoration: none;
+	white-space: nowrap;
+}
+.hl-header-launch .hl-nav .wp-block-navigation-item__content:is(:hover, :focus-visible),
+.hl-header-launch .hl-nav .current-menu-item > .wp-block-navigation-item__content { border-bottom-color: var(--wp--preset--color--logo-blue); }
+.hl-header-launch .wp-block-navigation__responsive-container-open {
+	padding: 9px 12px;
+	border: 1px solid var(--wp--custom--line);
+	border-radius: 999px;
+	color: var(--wp--preset--color--charcoal);
+}
+.hl-header-launch .wp-block-navigation__responsive-container.is-menu-open {
+	padding: 24px;
+	background: var(--wp--preset--color--limestone) !important;
+	color: var(--wp--preset--color--charcoal) !important;
+}
+.hl-header-launch .wp-block-navigation__responsive-container-close {
+	width: 44px;
+	height: 44px;
+	display: grid;
+	place-items: center;
+	border: 1px solid var(--wp--custom--line);
+	border-radius: 50%;
+}
+.hl-header-launch .is-menu-open .wp-block-navigation__responsive-container-content { padding-top: 56px; }
+.hl-header-launch .is-menu-open .wp-block-navigation__container { width: 100%; gap: 0 !important; align-items: stretch !important; }
+.hl-header-launch .is-menu-open .wp-block-navigation-item { width: 100%; }
+.hl-header-launch .is-menu-open .wp-block-navigation-item__content {
+	display: block;
+	width: 100%;
+	padding: 14px 0 !important;
+	border-bottom: 1px solid var(--wp--custom--line) !important;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: 32px;
+	font-weight: 400;
+	line-height: 1.1;
+}
+
+/* Provider cards: outline buttons on the charcoal cards. Hover fill comes from the hl-accent rule above. */
+.hl-card .is-style-outline .wp-element-button {
+	background: transparent;
+	border-color: var(--hl-accent);
+	color: var(--wp--preset--color--limestone);
+}
+.hl-step-note { margin: 6px 0 0 !important; font-size: 14px; line-height: 1.55; color: var(--wp--preset--color--on-dark-muted); }
+.hl-card-note { margin-top: 22px !important; font-size: 14px; color: var(--wp--preset--color--on-dark-muted); }
+.hl-card-note strong { color: var(--wp--preset--color--on-dark-body); font-weight: 500; }
+
+/* IV menu slider: a row of Group blocks that scrolls sideways; iv-slider.js adds arrows, counter and autoplay. */
+.hl-iv-slider { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 16px; row-gap: 18px; }
+.hl-iv-slider > * { margin: 0 !important; }
+.hl-iv-slider > .hl-iv-track { grid-column: 1 / -1; }
+.hl-iv-slider .hl-iv-slider-label { color: var(--hl-accent); }
+.hl-iv-controls { display: flex; align-items: center; gap: 10px; }
+.hl-iv-count { margin: 0 6px 0 0; font-size: 13px; font-weight: 500; letter-spacing: .08em; line-height: 1; color: var(--wp--preset--color--on-dark-muted); }
+.hl-iv-count-now { color: var(--wp--preset--color--limestone); }
+.hl-iv-controls button {
+	width: 44px;
+	height: 44px;
+	display: grid;
+	place-items: center;
+	padding: 0;
+	border: 1px solid #F2F1EE40;
+	border-radius: 50%;
+	background: none;
+	color: var(--wp--preset--color--limestone);
+	cursor: pointer;
+	transition: border-color .25s ease, color .25s ease;
+}
+.hl-iv-controls button:is(:hover, :focus-visible):not(:disabled) { border-color: var(--hl-accent); color: var(--hl-accent); }
+.hl-iv-controls button:focus-visible { outline: 2px solid var(--hl-accent); outline-offset: 3px; }
+.hl-iv-controls button:disabled { opacity: .35; cursor: default; }
+.hl-iv-controls svg { width: 20px; height: 20px; }
+.hl-iv-track {
+	display: flex !important;
+	gap: 18px !important;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scroll-behavior: smooth;
+	scrollbar-width: thin;
+	scrollbar-color: var(--wp--preset--color--logo-blue-light) transparent;
+	padding-bottom: 10px;
+}
+.hl-iv-track > * { margin: 0 !important; }
+.hl-iv-track:focus-visible { outline: 2px solid var(--hl-accent); outline-offset: 4px; }
+.hl-iv-slide {
+	position: relative;
+	flex: 0 0 250px;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	padding: 0 22px 22px;
+	border: 1px solid #F2F1EE26;
+	border-radius: 14px;
+	overflow: hidden;
+	background: var(--wp--preset--color--charcoal-raised);
+	scroll-snap-align: start;
+	transition: border-color .25s ease;
+}
+.hl-iv-slide:is(:hover, :focus-within) { border-color: var(--hl-accent); }
+.hl-iv-slide > * { margin: 0 !important; }
+.hl-iv-slide .hl-iv-slide-num {
+	margin: 0 -22px 20px !important;
+	padding: 16px 22px;
+	background: var(--wp--preset--color--logo-blue);
+	color: #DCE6ED;
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: .12em;
+	line-height: 1;
+}
+.hl-iv-slide .hl-iv-slide-type { margin-bottom: 10px !important; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; line-height: 1; color: var(--hl-accent); }
+.hl-iv-slide .hl-iv-slide-name { margin-bottom: 12px !important; font-family: var(--wp--preset--font-family--display); font-size: 28px; line-height: 1.1; color: var(--wp--preset--color--limestone); }
+.hl-iv-slide .hl-iv-slide-price { font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--wp--preset--color--on-dark-muted); }
+.hl-iv-slide .hl-iv-slide-more { margin-top: auto !important; padding-top: 18px; font-size: 14px; font-weight: 600; }
+.hl-iv-slide .hl-iv-slide-more a { color: var(--hl-accent); text-decoration: none; }
+.hl-iv-slide .hl-iv-slide-more a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.hl-iv-slide .hl-iv-slide-more a:focus-visible { outline: none; }
+.hl-iv-slide:has(.hl-iv-slide-more a:focus-visible) { outline: 2px solid var(--hl-accent); outline-offset: 3px; }
+
+/* Our space: photo with an offset Logo Blue frame. */
+.hl-space-cols { align-items: center; }
+.hl-space-photo { position: relative; isolation: isolate; margin: 0 22px 22px 0 !important; }
+.hl-space-photo::before {
+	content: "";
+	position: absolute;
+	inset: 22px -22px -22px 22px;
+	z-index: -1;
+	border: 1px solid var(--wp--preset--color--logo-blue);
+	border-radius: 14px;
+	pointer-events: none;
+}
+.hl-space-photo img { display: block; width: 100%; height: 640px !important; object-fit: cover; border-radius: 12px; }
+.hl-space h2, .hl-events h2, .hl-faq-home h2 { margin: 16px 0 22px; }
+.hl-space-text p { margin: 0; }
+.hl-space-text p + p { margin-top: 14px; }
+
+/* Events: list rows with a solid date box, plus the empty-state line. */
+.hl-events-head { align-items: flex-end !important; margin-bottom: 36px !important; }
+.hl-events-head h2 { margin-bottom: 0; }
+.hl-events-all a, .hl-event-link a { font-weight: 600; color: var(--wp--preset--color--logo-blue); }
+.hl-event-list { border-top: 1px solid var(--wp--custom--line); }
+.hl-event-row { display: grid !important; grid-template-columns: 84px 1fr auto; gap: 28px !important; align-items: center; padding: 26px 0; border-bottom: 1px solid var(--wp--custom--line); }
+.hl-event-row > * { margin: 0 !important; }
+.hl-date { padding: 12px 0; border-radius: 12px; background: var(--wp--preset--color--logo-blue); text-align: center; }
+.hl-date > * { margin: 0 !important; }
+.hl-date-month { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #DCE6ED; }
+.hl-date-day { font-family: var(--wp--preset--font-family--display); font-size: 38px; line-height: 1; color: var(--wp--preset--color--limestone); }
+.hl-event-meta { margin: 0 0 4px !important; font-size: 14px; color: var(--wp--preset--color--muted); }
+.hl-event-text h3 { margin: 0 0 6px; }
+.hl-event-text p { margin: 0; }
+.hl-events-empty { margin-top: 22px !important; color: var(--wp--preset--color--muted); }
+
+/* Homepage FAQ: wide intro column so "Common questions," stays on one line; same one-open details as Functional Medicine. */
+.hl-faq-home-cols { gap: 64px !important; }
+.hl-faq-home-intro h2 { white-space: nowrap; }
+.hl-faq-home-intro a { color: var(--wp--preset--color--logo-blue); text-underline-offset: 3px; }
+.hl-faq-home-list > * { margin: 0 !important; }
+.hl-faq-home-list .hl-fm-faq:last-child { border-bottom: 1px solid #23242733; }
+
+/* Launch footer: Follow along under the logo, Useful links on the right. */
+.hl-footer-launch .hl-footer-brand .hl-follow { margin-top: 40px; margin-bottom: 0; }
+.hl-footer-launch .hl-follow-icons { margin-top: 10px !important; }
+.hl-footer-useful .is-style-text-eyebrow { margin-bottom: 28px; }
+.hl-useful-links { margin: 0; padding: 0; list-style: none; text-align: right; }
+.hl-useful-links li { margin: 0 0 22px; }
+.hl-useful-links li:last-child { margin-bottom: 0; }
+.hl-useful-links a { color: var(--wp--preset--color--limestone); font-weight: 500; text-decoration: none; text-underline-offset: 4px; }
+.hl-useful-links a:is(:hover, :focus-visible) { text-decoration: underline; }
+
+@media (min-width: 782px) {
+	.hl-faq-home-cols > .hl-faq-home-intro { flex: 0 0 560px !important; max-width: 560px; }
+}
+@media (max-width: 1024px) {
+	.hl-space-photo img { height: 540px !important; }
+}
+@media (max-width: 781px) {
+	.hl-space-photo { margin: 0 12px 12px 0 !important; }
+	.hl-space-photo::before { inset: 12px -12px -12px 12px; }
+	.hl-space-photo img { height: 420px !important; }
+	.hl-useful-links { text-align: center; }
+	.hl-footer-useful .is-style-text-eyebrow { text-align: center; }
+	.hl-event-row { grid-template-columns: 64px 1fr; gap: 18px !important; }
+	.hl-event-link { grid-column: 2; }
+	.hl-events-head { flex-direction: column; align-items: flex-start !important; }
+}
+@media (max-width: 600px) {
+	.hl-iv-slide { flex-basis: 78%; }
+	.hl-iv-controls button { width: 40px; height: 40px; }
+	.hl-faq-home-intro h2 { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.hl-iv-track { scroll-behavior: auto; }
+}

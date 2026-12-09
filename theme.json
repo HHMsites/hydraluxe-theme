@@ -533,6 +533,16 @@
 			"name": "footer",
 			"title": "Footer",
 			"area": "footer"
+		},
+		{
+			"name": "header-launch",
+			"title": "Header (launch)",
+			"area": "header"
+		},
+		{
+			"name": "footer-launch",
+			"title": "Footer (launch)",
+			"area": "footer"
 		}
 	],
 	"customTemplates": [
@@ -546,6 +556,13 @@
 		{
 			"name": "page-legal",
 			"title": "Policy page (reading column)",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "page-launch",
+			"title": "Launch layout (new header and footer, full width, no title)",
 			"postTypes": [
 				"page"
 			]

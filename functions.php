@@ -49,6 +49,18 @@ function hydraluxe_enqueue_assets() {
 		)
 	);
 
+	// Homepage IV slider (0.6.0): registered here, loaded only on pages that have an hl-iv-slider group.
+	wp_register_script(
+		'hydraluxe-iv-slider',
+		get_theme_file_uri( 'assets/js/iv-slider.js' ),
+		array(),
+		$version,
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+
 	// M1 responsive IV menu: registered here, loaded only on pages that have an hl-ivc Details block.
 	wp_register_script(
 		'hydraluxe-iv-menu',
@@ -121,3 +133,19 @@ function hydraluxe_image_loading( $block_content, $block ) {
 	return $tags->get_updated_html();
 }
 add_filter( 'render_block_core/image', 'hydraluxe_image_loading', 10, 2 );
+
+/**
+ * Load the IV slider script only where the slider is (a Group block with the hl-iv-slider class).
+ *
+ * @param string $block_content Rendered block.
+ * @param array  $block         Block data.
+ * @return string
+ */
+function hydraluxe_iv_slider_script( $block_content, $block ) {
+	$class_name = isset( $block['attrs']['className'] ) ? $block['attrs']['className'] : '';
+	if ( preg_match( '/(^|\s)hl-iv-slider(\s|$)/', $class_name ) ) {
+		wp_enqueue_script( 'hydraluxe-iv-slider' );
+	}
+	return $block_content;
+}
+add_filter( 'render_block_core/group', 'hydraluxe_iv_slider_script', 10, 2 );
