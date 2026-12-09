@@ -969,6 +969,9 @@ body, body .tribe-common, body .tribe-events {
 	--tec-color-day-marker-month: var(--wp--preset--color--charcoal);
 	--tec-color-day-marker-current-month: var(--wp--preset--color--charcoal);
 	--tec-border-radius-default: 12px;
+	--tec-color-background-view-selector-list-item-hover: transparent;
+	--tec-color-text-view-selector-list-item-hover: var(--wp--preset--color--logo-blue);
+	--tec-color-background-transparent: #F2F1EE99;
 }
 
 /* Events list and month views. */
@@ -1073,3 +1076,15 @@ body .tribe-events-single .tribe-events-nav-pagination a { color: var(--wp--pres
  * instead of squeezing the text column to nothing (it was 0px wide between 782 and 900px). */
 .wp-block-column .wp-block-columns:has(> .wp-block-column[style*="flex-basis"]):has(> .wp-block-column:not([style*="flex-basis"])) { flex-wrap: wrap !important; }
 .wp-block-column .wp-block-columns:has(> .wp-block-column[style*="flex-basis"]) > .wp-block-column:not([style*="flex-basis"]) { flex: 1 1 240px !important; min-width: min(240px, 100%); }
+
+/* 0.6.2 Events view switcher (List / Month / Day): no white hover block, a pill-shaped focus ring on the label only,
+ * and no white flash while a view loads (the plugin's loading overlay is see-through Limestone). */
+body .tribe-common.tribe-events .tribe-events-c-view-selector__list-item,
+body .tribe-common.tribe-events .tribe-events-c-view-selector__list-item:is(:hover, :focus, :focus-within) { background-color: transparent; outline: 0; }
+body .tribe-common.tribe-events .tribe-events-c-view-selector__list-item-link { border-radius: 999px; outline: 0; }
+body .tribe-common.tribe-events .tribe-events-c-view-selector__list-item-link:is(:hover, :focus-visible) .tribe-events-c-view-selector__list-item-text { color: var(--wp--preset--color--logo-blue); }
+body .tribe-common.tribe-events .tribe-events-c-view-selector__list-item-link:focus-visible { outline: 2px solid var(--wp--preset--color--logo-blue); outline-offset: 2px; }
+body .tribe-common.tribe-events .tribe-events-c-view-selector__button:focus-visible { outline: 2px solid var(--wp--preset--color--logo-blue); outline-offset: 2px; border-radius: 999px; }
+body .tribe-common.tribe-events .tribe-events-view-loader { background-color: #F2F1EE99; }
+/* Single event: remove the plugin's short decorative line under "Add to calendar" (the full-width line above Details stays). */
+body .tribe-events-single .tribe-events-event-meta::before { content: none; display: none; }
