@@ -527,6 +527,10 @@ a { text-underline-offset: 5px; }
 /* Contact C1: the two provider cards share one height. */
 .hl-contact-cards > .wp-block-column { display: flex; flex-direction: column; }
 .hl-contact-cards > .wp-block-column > .hl-contact-card { flex: 1; }
+/* 0.5.1: buttons and emails line up across the two cards when the text above runs to different lengths. */
+.hl-contact-card { display: flex; flex-direction: column; }
+.hl-contact-card > p:has(+ .wp-block-buttons) { margin-bottom: var(--wp--preset--spacing--50); }
+.hl-contact-card > .wp-block-buttons { margin-top: auto !important; }
 
 /* Provider emails and other text links inside the cards take the provider accent. */
 .hl-contact-card.hl-contact-card a:where(:not(.wp-element-button)) { color: var(--hl-accent); text-decoration-color: currentColor; }
