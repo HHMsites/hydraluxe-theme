@@ -1089,3 +1089,21 @@ body .tribe-common.tribe-events .tribe-events-c-view-selector__button:focus-visi
 body .tribe-common.tribe-events .tribe-events-view-loader { background-color: #F2F1EE99; }
 /* Single event: remove the plugin's short decorative line under "Add to calendar" (the full-width line above Details stays). */
 body .tribe-events-single .tribe-events-event-meta::before { content: none; display: none; }
+
+/* 0.6.4 Small tablets (782-959px): WordPress keeps columns side by side down to 782px, which squeezed these
+ * sections (nurse cards to a 184px text column, About bios, the two FAQ columns, Contact's map row).
+ * They stack here the same way they already do on phones. Other column sections are unchanged. */
+@media (min-width: 782px) and (max-width: 959px) {
+	.hl-card-top,
+	.wp-block-columns:has(> .hl-about-photo),
+	.hl-fm-faq-cols,
+	.wp-block-columns:has(> .wp-block-column > iframe[src*="maps.google.com"]) { flex-wrap: wrap !important; }
+	.hl-card-top > .wp-block-column,
+	.wp-block-columns:has(> .hl-about-photo) > .wp-block-column,
+	.hl-fm-faq-cols > .wp-block-column,
+	.wp-block-columns:has(> .wp-block-column > iframe[src*="maps.google.com"]) > .wp-block-column { flex-basis: 100% !important; }
+	.hl-card-portrait { max-width: 420px; }
+	.hl-about-photo { position: static; max-width: 430px; }
+	.hl-fm-faq-cols { gap: 0 !important; }
+	.hl-fm-faq-cols > .hl-fm-faq-col:first-child > .hl-fm-faq:last-child { border-bottom: 0; }
+}
