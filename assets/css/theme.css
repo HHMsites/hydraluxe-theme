@@ -875,8 +875,12 @@ a { text-underline-offset: 5px; }
 .hl-useful-links a { color: var(--wp--preset--color--limestone); font-weight: 500; text-decoration: none; text-underline-offset: 4px; }
 .hl-useful-links a:is(:hover, :focus-visible) { text-decoration: underline; }
 
-@media (min-width: 782px) {
+@media (min-width: 1100px) {
 	.hl-faq-home-cols > .hl-faq-home-intro { flex: 0 0 560px !important; max-width: 560px; }
+}
+@media (max-width: 1099px) {
+	.hl-faq-home-cols { flex-wrap: wrap !important; gap: 28px !important; }
+	.hl-faq-home-cols > .wp-block-column { flex-basis: 100% !important; }
 }
 @media (max-width: 1024px) {
 	.hl-space-photo img { height: 540px !important; }
@@ -1069,5 +1073,5 @@ body, body .tribe-common, body .tribe-events {
 
 /* Nested label + text columns (e.g. Functional Medicine "Not offered right now"): stack when the outer column is too narrow,
  * instead of squeezing the text column to nothing (it was 0px wide between 782 and 900px). */
-.wp-block-column > .wp-block-columns:has(> .wp-block-column[style*="flex-basis"]):has(> .wp-block-column:not([style*="flex-basis"])) { flex-wrap: wrap !important; }
-.wp-block-column > .wp-block-columns:has(> .wp-block-column[style*="flex-basis"]) > .wp-block-column:not([style*="flex-basis"]) { flex: 1 1 240px !important; min-width: min(240px, 100%); }
+.wp-block-column .wp-block-columns:has(> .wp-block-column[style*="flex-basis"]):has(> .wp-block-column:not([style*="flex-basis"])) { flex-wrap: wrap !important; }
+.wp-block-column .wp-block-columns:has(> .wp-block-column[style*="flex-basis"]) > .wp-block-column:not([style*="flex-basis"]) { flex: 1 1 240px !important; min-width: min(240px, 100%); }
