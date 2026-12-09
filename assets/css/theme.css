@@ -528,6 +528,9 @@ a { text-underline-offset: 5px; }
 .hl-contact-cards > .wp-block-column { display: flex; flex-direction: column; }
 .hl-contact-cards > .wp-block-column > .hl-contact-card { flex: 1; }
 
+/* Provider emails and other text links inside the cards take the provider accent. */
+.hl-contact-card.hl-contact-card a:where(:not(.wp-element-button)) { color: var(--hl-accent); text-decoration-color: currentColor; }
+
 /* Contact C2: social icons with their names, 44px tall tap targets. */
 .hl-social-labeled .wp-social-link a { min-height: 44px; gap: 10px; font-weight: 600; }
 .hl-social-labeled .wp-social-link svg { width: 25px; height: 25px; }
