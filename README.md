@@ -14,7 +14,9 @@ Block theme for hydraluxe-wellness.com (HydraLuxe Wellness, Bryan, Ohio), built 
 - assets/js/iv-slider.js: the homepage IV menu slider (0.6.0). Loaded only on pages with an hl-iv-slider Group. Adds arrows, a 1 / 13 counter and gentle autoplay (pauses off screen, on hover or focus; stops when the visitor swipes or uses the arrows; off with reduced motion). The cards are normal blocks and still scroll without it.
 - assets/js/iv-menu.js: the responsive IV menu (M1). Loaded only on pages with an hl-ivc Details block; desktop cards open, tablet and phone rows one at a time.
 - assets/fonts/: Cormorant Garamond (upright and italic) and DM Sans, subset to Latin with accents and trimmed to the weights used (Cormorant 400-500, DM Sans 400-600).
-- assets/css/theme.css: approved custom items only (build-spec.md section 9). functions.php: setup, pattern category, stylesheet, font preload (C8).
+- assets/css/theme.css: approved custom items only (build-spec.md section 9). functions.php: setup, pattern category, stylesheet, font preload (C8), homepage events, Events page skip link and cache time (0.6.5).
+
+Homepage events (0.6.5): the "No events right now" paragraph (class hl-events-empty) is replaced by the next three published events from The Events Calendar, and shows as typed when there are none. Keep that class on the paragraph; change the number with HYDRALUXE_HOME_EVENTS in functions.php. Styles: .hl-event-* in theme.css.
 
 Homepage content lives in a normal WordPress page built from the theme's patterns, not in the template, so it stays editable and theme updates never overwrite it.
 

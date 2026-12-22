@@ -1107,3 +1107,8 @@ body .tribe-events-single .tribe-events-event-meta::before { content: none; disp
 	.hl-fm-faq-cols { gap: 0 !important; }
 	.hl-fm-faq-cols > .hl-fm-faq-col:first-child > .hl-fm-faq:last-child { border-bottom: 0; }
 }
+
+/* 0.6.5 Events page keyboard access: the plugin hides the outline on its "Today" button, so it gets the same ring
+ * as List / Month / Day. The skip link's target takes focus without drawing a ring around the whole calendar. */
+body .tribe-common.tribe-events :is(.tribe-events-c-top-bar__today-button, .tribe-events-c-nav__today):focus-visible { outline: 2px solid var(--wp--preset--color--logo-blue); outline-offset: 2px; border-radius: 999px; }
+#hl-events-content:focus { outline: 0; }
